@@ -12,7 +12,7 @@ The training corpus is programmatically generated: no external instruction-tunin
 - **Model:** Qwen3-VL-2B-Instruct. Vision tower depth 24, hidden size 1024, four DeepStack stages of 6 blocks; LLM hidden size 2048 and FFN intermediate size 6144.
 - **Baseline:** uniform K16, `K=(4,4,4,4)`, 8 epochs per stage, four stages.
 - **Result:** **75.1% macro retention** on the 9-benchmark main set at the base-resolution (1MP) protocol. This is an intermediate negative result that motivates the tap-budget study.
-- **Resolution audit:** the same B0 teacher at 16MP gains **+12.75** on HRBench4K and **+7.33** on VStarBench over the 1MP protocol. The cause was a hidden image-processor cap at 1,003,520 pixels. The original K16 model has **not** been trained or evaluated at 16MP.
+- **Resolution audit:** the same B0 teacher at 16MP gains **+12.75** on HRBench4K and **+7.33** on VStarBench over the 1MP protocol. The cause was a hidden image-processor cap at 1,003,520 pixels. A 16MP uniform K16 run is in progress (500 2K + 50 4K images; 28,542 train / 3,008 validation images); no 16MP K16 result exists yet.
 - **Efficiency:** measured under the capped protocol, ViT time is reduced by ~22–28% (B0/K16 speedup 1.29–1.39×) and end-to-end TTFT is 4–9% lower; decode throughput is unchanged. The nominal 2K/4K efficiency rows are not true 2K/4K rows because of the same cap.
 - **Withdrawn exploratory run:** a global weight-only WRP selection with `K=(6,6,3,1)` is archived for transparency. It is **not** the budget-matched B3 baseline and must not be used as one.
 
@@ -98,7 +98,7 @@ The current scripts require `lmms-eval` scoring files under `LMMS_EVAL_ROOT` and
 ## Known limitations
 
 - Uniform K16 has 75.1% macro retention at 1MP and is not a competitive compressed model yet.
-- K16 has not been retrained or evaluated at 16MP.
+- The 16MP K16 run is in progress; there is no 16MP K16-vs-B0 result yet.
 - The current method has not been isolated from the student-replacement and supervised-reconstruction components; the interface-preservation contribution still needs an ablation.
 - The 32K synthetic generator and the 112K QA generator are not part of this public snapshot. The numbers are reproducible only with the original data assets.
 - The WRP-global run and the earlier 30K/4-epoch K16 run are historical/exploratory and are not part of the main comparison.

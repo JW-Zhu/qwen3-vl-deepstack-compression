@@ -78,6 +78,12 @@ The model's preprocessor config advertises a longest edge of 16,777,216 pixels. 
 
 Historical 1MP results were produced with the effective processor cap. The canonical scripts now set `VLM_IMAGE_MAX_PIXELS=1003520` explicitly for the Base-1MP protocol and `16777216` explicitly for the HR-16MP protocol. Never compare a Base-1MP model with an HR-16MP reference without labelling the mismatch.
 
+### 4.1 High-resolution training variant (run in progress)
+
+The first HR-16MP K16 training variant keeps the 500 2K images and 50 of the 500 4K images (stratified 15/10/10/10/5 across the dense-text/table/chart/objects/diagram subtypes; seed 20261230). It uses 28,542 training images and the same 3,008 validation images. Thus the variant contains **31,550 images total**, 550 of them high-resolution, not the full 32,000-image base corpus.
+
+The variant was launched on 2026-12-30 and uses the same 8-epoch/stage student recipe with `batch_size=8`, `cache_micro_batch=1`, and `VLM_IMAGE_MAX_PIXELS=16777216`. No result is available yet.
+
 ## 5. Evaluation set and metrics
 
 The main set contains 9 benchmarks. OCRBench and POPE were excluded by project decision and are not part of the main table.

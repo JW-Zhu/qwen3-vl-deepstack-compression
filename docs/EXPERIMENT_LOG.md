@@ -41,6 +41,15 @@ This log records the state changes that matter for interpreting the repository. 
 - The design is implemented in `code/k16_budget_design.py`; the research plan is `docs/K16_TAP_BUDGET_PLAN.md`.
 - A resolution gate and high-resolution training-feasibility smoke are required before the sweep.
 
+## 2026-12-30 — 16MP uniform K16 run launched
+
+- Created the high-resolution training variant `data/train_v3_hr50`: kept all 500 2K images and 50 of the 500 4K images (stratified 15/10/10/10/5 by subtype, seed 20261230); 450 4K images were dropped.
+- Variant size: 28,542 train + 3,008 validation images, 550 high-resolution train images.
+- Patched the cache batch builder to allow a partial final batch (28,542 is not divisible by 8).
+- Smoke-tested one batch containing a 4K image through cache creation and one student training epoch; both fit on one A800.
+- Launched the 4-stage, 8-epoch K16 uniform run at 22:29 local time with `VLM_IMAGE_MAX_PIXELS=16777216`, `batch_size=8`, `cache_micro_batch=1`.
+- Run directory: `results/visual_v3_k16_16mp_hr50_8ep_cached/` on the training machine. Results are pending.
+
 ## Current canonical decisions
 
 1. The main evaluation set is 9 benchmarks; OCRBench and POPE are excluded.

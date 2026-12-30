@@ -41,7 +41,7 @@ The same teacher model and prompts were evaluated with two explicit pixel caps. 
 
 - Macro benchmark score: 1MP **62.89**, 16MP **65.34**.
 - The effect is concentrated in high-resolution benchmarks. This is why the earlier 1MP results are not a valid high-resolution protocol.
-- The K16 model has **not** been trained or evaluated at 16MP. A K16-vs-16MP-B0 comparison is therefore not available. For reference only, plugging the 1MP K16 numbers into the 16MP B0 denominators would give 72.8% macro retention; that number is not a valid compressed-model result and is not used as a claim.
+- A 16MP uniform K16 run is in progress (500 2K + 50 4K; 28,542 train images). A K16-vs-16MP-B0 result is not available yet. For reference only, plugging the 1MP K16 numbers into the 16MP B0 denominators would give 72.8% macro retention; that number is not a valid compressed-model result and is not used as a claim.
 
 ## 3. Visual feature reconstruction for K16
 
@@ -97,4 +97,4 @@ Not yet supported:
 
 ## 7. Next decision
 
-The next experiment is the fixed-K=16 tap-budget study in [K16_TAP_BUDGET_PLAN.md](K16_TAP_BUDGET_PLAN.md). Its first gate is the resolution and high-resolution training-feasibility check; it does not assume that a model trained at 1MP can answer a 16MP claim.
+The 16MP uniform K16 baseline run is in progress. The fixed-K=16 tap-budget study in [K16_TAP_BUDGET_PLAN.md](K16_TAP_BUDGET_PLAN.md) starts after the resolution/feasibility gate; it does not assume that a model trained at 1MP can answer a 16MP claim.

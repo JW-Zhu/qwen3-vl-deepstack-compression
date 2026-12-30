@@ -2,6 +2,8 @@
 
 **Status: proposed, not run.** This is the next experiment for the mainline. It asks which DeepStack exit is sensitive to losing visual depth and whether a non-uniform K16 budget improves the high-resolution / general-understanding Pareto frontier.
 
+> **Update 2026-12-30:** a 16MP uniform K16 baseline run is in progress with the high-resolution subset 500 2K + 50 4K (28,542 train / 3,008 validation images). The 13-allocation sweep has not started.
+
 ## 1. Research question and hypotheses
 
 The four DeepStack stages are not exchangeable: `G1` feeds the earliest LLM fusion point, while `G4` produces the final visual output. The current uniform K16 allocation is `(4,4,4,4)`. It assumed equal value per stage.
