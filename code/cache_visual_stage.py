@@ -47,9 +47,11 @@ def balanced_train_batches(records, batch_size: int, seed: int):
     rng.shuffle(high)
     rng.shuffle(normal)
     n = len(records)
-    if n % batch_size != 0:
-        raise ValueError(f"train records {n} not divisible by batch size {batch_size}")
-    nb = n // batch_size
+    if not n:
+        raise ValueError("no training records")
+    nb = (n + batch_size - 1) // batch_size
+    if len(high) > nb:
+        raise ValueError(f"too many highres records ({len(high)}) for {nb} batches")
     positions = []
     used = set()
     for j in range(len(high)):
@@ -68,7 +70,10 @@ def balanced_train_batches(records, batch_size: int, seed: int):
         if b in pos_set and high_i < len(high):
             batch.append(high[high_i])
             high_i += 1
-        while len(batch) < batch_size:
+        target = min(batch_size, n - b * batch_size)
+        while len(batch) < target:
+            if normal_i >= len(normal):
+                raise RuntimeError("ran out of normal records while building batches")
             batch.append(normal[normal_i])
             normal_i += 1
         batches.append(batch)
