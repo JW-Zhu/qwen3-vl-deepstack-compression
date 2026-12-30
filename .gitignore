@@ -1,0 +1,35 @@
+# local data, model weights and caches
+.cache/
+cache/
+artifacts/
+data/*
+!data/README.md
+vendor/
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# generated outputs
+logs/
+results/checkpoints/
+results/eval/
+results/**/predictions.jsonl
+*.log
+
+# python / environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# secrets and editor files
+.env
+*.key
+*.pem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

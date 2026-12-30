@@ -1,0 +1,10 @@
+{
+  "name": "B0 teacher, image processor max_pixels override",
+  "started": "2026-12-30 14:27:49",
+  "VLM_IMAGE_MAX_PIXELS": 16777216,
+  "VLM_IMAGE_MIN_PIXELS": null,
+  "dataset_scope": "9-item main set: OCRBench and POPE excluded",
+  "mode": "teacher",
+  "dtype": "float16",
+  "attn_implementation": "sdpa"
+}

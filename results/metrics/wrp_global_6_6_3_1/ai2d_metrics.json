@@ -1,0 +1,17 @@
+{
+  "rows": 3088,
+  "score_sum": 1730.0,
+  "accuracy": 0.5602331606217616,
+  "accuracy_percent": 56.0233,
+  "truncated": 7,
+  "mode": "compressed",
+  "checkpoint_dir": "results/b3_wrp_k16",
+  "ks": [
+    6,
+    6,
+    3,
+    1
+  ],
+  "max_new_tokens": 16,
+  "elapsed_seconds": 544.01
+}

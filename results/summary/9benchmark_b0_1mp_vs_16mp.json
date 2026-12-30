@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-30T22:08:36",
+  "protocol": {
+    "b0_1mp": "Qwen3-VL-2B-Instruct, VLM_IMAGE_MAX_PIXELS=1003520",
+    "b0_16mp": "Qwen3-VL-2B-Instruct, VLM_IMAGE_MAX_PIXELS=16777216",
+    "notes": "Same prompts and scoring; inference-only comparison. K16 has not been run at 16MP."
+  },
+  "rows": [
+    {
+      "benchmark": "ChartQA",
+      "metric": "score",
+      "b0_1mp": 80.56,
+      "b0_16mp": 80.56,
+      "delta": 0.0
+    },
+    {
+      "benchmark": "AI2D_TEST",
+      "metric": "accuracy_percent",
+      "b0_1mp": 73.5427,
+      "b0_16mp": 73.6399,
+      "delta": 0.1
+    },
+    {
+      "benchmark": "MMStar",
+      "metric": "accuracy_percent",
+      "b0_1mp": 53.6667,
+      "b0_16mp": 53.8,
+      "delta": 0.13
+    },
+    {
+      "benchmark": "RealWorldQA",
+      "metric": "accuracy_percent",
+      "b0_1mp": 64.4444,
+      "b0_16mp": 65.6209,
+      "delta": 1.18
+    },
+    {
+      "benchmark": "HallusionBench (Avg)",
+      "metric": "Avg",
+      "b0_1mp": 47.0732,
+      "b0_16mp": 47.3861,
+      "delta": 0.31
+    },
+    {
+      "benchmark": "MMBench_DEV_EN_V11",
+      "metric": "accuracy_percent",
+      "b0_1mp": 82.9984,
+      "b0_16mp": 83.0189,
+      "delta": 0.02
+    },
+    {
+      "benchmark": "HRBench4K",
+      "metric": "accuracy_percent",
+      "b0_1mp": 57.625,
+      "b0_16mp": 70.375,
+      "delta": 12.75
+    },
+    {
+      "benchmark": "VStarBench",
+      "metric": "accuracy_percent",
+      "b0_1mp": 67.0157,
+      "b0_16mp": 74.3455,
+      "delta": 7.33
+    },
+    {
+      "benchmark": "MMMU_DEV_VAL",
+      "metric": "accuracy_percent",
+      "b0_1mp": 39.0476,
+      "b0_16mp": 39.3333,
+      "delta": 0.29
+    }
+  ],
+  "macro_benchmark_score": {
+    "b0_1mp": 62.886,
+    "b0_16mp": 65.3422
+  }
+}

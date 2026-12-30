@@ -1,0 +1,125 @@
+{
+  "rows": 4876,
+  "score_sum": 2138.0,
+  "accuracy": 0.4384741591468417,
+  "accuracy_percent": 43.8474,
+  "truncated": 53,
+  "by_category": {
+    "action_recognition": {
+      "accuracy": 0.47266881028938906,
+      "n": 311
+    },
+    "attribute_comparison": {
+      "accuracy": 0.6012269938650306,
+      "n": 163
+    },
+    "attribute_recognition": {
+      "accuracy": 0.5321100917431193,
+      "n": 218
+    },
+    "celebrity_recognition": {
+      "accuracy": 0.3055555555555556,
+      "n": 396
+    },
+    "function_reasoning": {
+      "accuracy": 0.4978723404255319,
+      "n": 235
+    },
+    "future_prediction": {
+      "accuracy": 0.1977401129943503,
+      "n": 177
+    },
+    "identity_reasoning": {
+      "accuracy": 0.32019704433497537,
+      "n": 203
+    },
+    "image_emotion": {
+      "accuracy": 0.375,
+      "n": 240
+    },
+    "image_quality": {
+      "accuracy": 0.48363636363636364,
+      "n": 275
+    },
+    "image_scene": {
+      "accuracy": 0.5759162303664922,
+      "n": 382
+    },
+    "image_style": {
+      "accuracy": 0.5201612903225806,
+      "n": 248
+    },
+    "image_topic": {
+      "accuracy": 0.5466101694915254,
+      "n": 236
+    },
+    "nature_relation": {
+      "accuracy": 0.37681159420289856,
+      "n": 207
+    },
+    "object_localization": {
+      "accuracy": 0.49635036496350365,
+      "n": 274
+    },
+    "ocr": {
+      "accuracy": 0.4375,
+      "n": 240
+    },
+    "physical_property_reasoning": {
+      "accuracy": 0.40606060606060607,
+      "n": 165
+    },
+    "physical_relation": {
+      "accuracy": 0.6557377049180327,
+      "n": 183
+    },
+    "social_relation": {
+      "accuracy": 0.2793522267206478,
+      "n": 247
+    },
+    "spatial_relationship": {
+      "accuracy": 0.27461139896373055,
+      "n": 193
+    },
+    "structuralized_imagetext_understanding": {
+      "accuracy": 0.38869257950530034,
+      "n": 283
+    }
+  },
+  "by_l2_category": {
+    "attribute_reasoning": {
+      "accuracy": 0.4129353233830846,
+      "n": 603
+    },
+    "coarse_perception": {
+      "accuracy": 0.5076031860970311,
+      "n": 1381
+    },
+    "finegrained_perception (cross-instance)": {
+      "accuracy": 0.44677661169415295,
+      "n": 667
+    },
+    "finegrained_perception (instance-level)": {
+      "accuracy": 0.4237588652482269,
+      "n": 1128
+    },
+    "logic_reasoning": {
+      "accuracy": 0.31521739130434784,
+      "n": 460
+    },
+    "relation_reasoning": {
+      "accuracy": 0.41915227629513346,
+      "n": 637
+    }
+  },
+  "mode": "compressed",
+  "checkpoint_dir": "results/b3_wrp_k16",
+  "ks": [
+    6,
+    6,
+    3,
+    1
+  ],
+  "max_new_tokens": 16,
+  "elapsed_seconds": 752.95
+}

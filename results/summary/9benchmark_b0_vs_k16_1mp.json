@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-30T22:08:36",
+  "protocol": {
+    "main_set": [
+      "ChartQA",
+      "AI2D_TEST",
+      "MMStar",
+      "RealWorldQA",
+      "HallusionBench (Avg)",
+      "MMBench_DEV_EN_V11",
+      "HRBench4K",
+      "VStarBench",
+      "MMMU_DEV_VAL"
+    ],
+    "excluded": [
+      "OCRBench",
+      "POPE"
+    ],
+    "image_max_pixels": 1003520,
+    "b0_model": "Qwen3-VL-2B-Instruct, teacher mode",
+    "k16_model": "32K synthetic train images, K=(4,4,4,4), 8 epochs/stage, 4 stages",
+    "macro_retention": "mean of per-benchmark (K16/B0) percentages"
+  },
+  "rows": [
+    {
+      "benchmark": "ChartQA",
+      "metric": "score",
+      "b0": 80.56,
+      "k16": 62.76,
+      "retention_percent": 77.9,
+      "delta": -17.8
+    },
+    {
+      "benchmark": "AI2D_TEST",
+      "metric": "accuracy_percent",
+      "b0": 73.5427,
+      "k16": 64.7021,
+      "retention_percent": 87.98,
+      "delta": -8.84
+    },
+    {
+      "benchmark": "MMStar",
+      "metric": "accuracy_percent",
+      "b0": 53.6667,
+      "k16": 40.1333,
+      "retention_percent": 74.78,
+      "delta": -13.53
+    },
+    {
+      "benchmark": "RealWorldQA",
+      "metric": "accuracy_percent",
+      "b0": 64.4444,
+      "k16": 46.6667,
+      "retention_percent": 72.41,
+      "delta": -17.78
+    },
+    {
+      "benchmark": "HallusionBench (Avg)",
+      "metric": "Avg",
+      "b0": 47.0732,
+      "k16": 39.4088,
+      "retention_percent": 83.72,
+      "delta": -7.66
+    },
+    {
+      "benchmark": "MMBench_DEV_EN_V11",
+      "metric": "accuracy_percent",
+      "b0": 82.9984,
+      "k16": 49.9385,
+      "retention_percent": 60.17,
+      "delta": -33.06
+    },
+    {
+      "benchmark": "HRBench4K",
+      "metric": "accuracy_percent",
+      "b0": 57.625,
+      "k16": 42.0,
+      "retention_percent": 72.89,
+      "delta": -15.62
+    },
+    {
+      "benchmark": "VStarBench",
+      "metric": "accuracy_percent",
+      "b0": 67.0157,
+      "k16": 33.5079,
+      "retention_percent": 50.0,
+      "delta": -33.51
+    },
+    {
+      "benchmark": "MMMU_DEV_VAL",
+      "metric": "accuracy_percent",
+      "b0": 39.0476,
+      "k16": 37.5238,
+      "retention_percent": 96.1,
+      "delta": -1.52
+    }
+  ],
+  "macro_benchmark_score": {
+    "b0": 62.886,
+    "k16": 46.2935
+  },
+  "macro_retention_percent": 75.11
+}

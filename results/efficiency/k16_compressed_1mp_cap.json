@@ -1,0 +1,149 @@
+{
+  "mode": "compressed",
+  "model_dir": "$VLM_MODEL_DIR",
+  "checkpoint_dir": "results/visual_v3_k16_8ep_32k_cached",
+  "ks": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "device": "cuda:0",
+  "dtype": "float16",
+  "attn_implementation": "sdpa",
+  "gpu": "NVIDIA A800-SXM4-40GB",
+  "gpu_total_mb": 40513.8125,
+  "torch_version": "2.4.1+cu121",
+  "cuda_version": "12.1",
+  "load_seconds": 7.180909333750606,
+  "weights_allocated_mb": 3866.7568359375,
+  "weights_reserved_mb": 4076.0,
+  "prompt": "Describe this image in detail. List the main objects, their positions, any visible text, and the overall visual layout.",
+  "vit_repeats": 10,
+  "ttft_repeats": 5,
+  "gen_repeats": 3,
+  "gen_tokens": 64,
+  "warmup": 3,
+  "sizes": [
+    {
+      "width": 448,
+      "height": 448,
+      "preprocess_ms": 8.105779066681862,
+      "input_tokens": 230,
+      "image_grid_thw": [
+        [
+          1,
+          28,
+          28
+        ]
+      ],
+      "vit_ms_median": 12.462080001831055,
+      "vit_ms_mean": 12.511539268493653,
+      "vit_ms_min": 12.355584144592285,
+      "vit_ms_max": 13.16147232055664,
+      "vit_peak_allocated_mb": 3912.7919921875,
+      "vit_peak_activation_mb": 46.03515625,
+      "ttft_model_ms": 43.88796724379063,
+      "ttft_e2e_ms": 51.99374631047249,
+      "ttft_peak_allocated_mb": 3917.20703125,
+      "ttft_peak_activation_mb": 50.4501953125,
+      "generation_tokens_actual": 64.0,
+      "generation_e2e_ms": 1759.6284374594688,
+      "generation_e2e_tokens_per_s": 36.37131489668493,
+      "decode_tokens_per_s_est": 36.718840112269746,
+      "generation_peak_allocated_mb": 3917.20703125,
+      "generation_peak_activation_mb": 50.4501953125,
+      "status": "ok"
+    },
+    {
+      "width": 1024,
+      "height": 1024,
+      "preprocess_ms": 60.365378856658936,
+      "input_tokens": 995,
+      "image_grid_thw": [
+        [
+          1,
+          62,
+          62
+        ]
+      ],
+      "vit_ms_median": 31.852543830871582,
+      "vit_ms_mean": 31.22821102142334,
+      "vit_ms_min": 29.55059242248535,
+      "vit_ms_max": 33.25132751464844,
+      "vit_peak_allocated_mb": 4035.21923828125,
+      "vit_peak_activation_mb": 168.46240234375,
+      "ttft_model_ms": 63.94527293741703,
+      "ttft_e2e_ms": 124.31065179407597,
+      "ttft_peak_allocated_mb": 4065.66015625,
+      "ttft_peak_activation_mb": 198.9033203125,
+      "generation_tokens_actual": 64.0,
+      "generation_e2e_ms": 1772.3643630743027,
+      "generation_e2e_tokens_per_s": 36.10995647023,
+      "decode_tokens_per_s_est": 36.876197628388816,
+      "generation_peak_allocated_mb": 4065.66015625,
+      "generation_peak_activation_mb": 198.9033203125,
+      "status": "ok"
+    },
+    {
+      "width": 2048,
+      "height": 1152,
+      "preprocess_ms": 79.21794429421425,
+      "input_tokens": 977,
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          82
+        ]
+      ],
+      "vit_ms_median": 29.090304374694824,
+      "vit_ms_mean": 29.242368125915526,
+      "vit_ms_min": 28.893184661865234,
+      "vit_ms_max": 30.548992156982422,
+      "vit_peak_allocated_mb": 4027.9111328125,
+      "vit_peak_activation_mb": 161.154296875,
+      "ttft_model_ms": 62.88272514939308,
+      "ttft_e2e_ms": 142.10066944360733,
+      "ttft_peak_allocated_mb": 4063.49853515625,
+      "ttft_peak_activation_mb": 196.74169921875,
+      "generation_tokens_actual": 64.0,
+      "generation_e2e_ms": 1771.7733923345804,
+      "generation_e2e_tokens_per_s": 36.12200085907729,
+      "decode_tokens_per_s_est": 36.866021454591326,
+      "generation_peak_allocated_mb": 4063.49853515625,
+      "generation_peak_activation_mb": 196.74169921875,
+      "status": "ok"
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "preprocess_ms": 133.3100963383913,
+      "input_tokens": 977,
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          82
+        ]
+      ],
+      "vit_ms_median": 29.120512008666992,
+      "vit_ms_mean": 29.278822898864746,
+      "vit_ms_min": 29.00480079650879,
+      "vit_ms_max": 30.78860855102539,
+      "vit_peak_allocated_mb": 4027.9111328125,
+      "vit_peak_activation_mb": 161.154296875,
+      "ttft_model_ms": 63.1708949804306,
+      "ttft_e2e_ms": 196.4809913188219,
+      "ttft_peak_allocated_mb": 4063.49853515625,
+      "ttft_peak_activation_mb": 196.74169921875,
+      "generation_tokens_actual": 64.0,
+      "generation_e2e_ms": 1766.0533804446459,
+      "generation_e2e_tokens_per_s": 36.23899521309287,
+      "decode_tokens_per_s_est": 36.99609370450824,
+      "generation_peak_allocated_mb": 4063.49853515625,
+      "generation_peak_activation_mb": 196.74169921875,
+      "status": "ok"
+    }
+  ]
+}

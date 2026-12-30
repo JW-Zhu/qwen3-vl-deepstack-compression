@@ -1,0 +1,17 @@
+{
+  "rows": 765,
+  "score_sum": 493.0,
+  "accuracy": 0.6444444444444445,
+  "accuracy_percent": 64.4444,
+  "truncated": 0,
+  "mode": "teacher",
+  "checkpoint_dir": null,
+  "ks": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "max_new_tokens": 16,
+  "elapsed_seconds": 143.66
+}

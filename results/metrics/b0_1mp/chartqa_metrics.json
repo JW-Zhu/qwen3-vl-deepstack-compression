@@ -1,0 +1,21 @@
+{
+  "rows": 2500,
+  "score_sum": 2014.0,
+  "score": 0.8056,
+  "by_type": {
+    "augmented_test": {
+      "sum": 1177.0,
+      "n": 1250,
+      "score": 0.9416
+    },
+    "human_test": {
+      "sum": 837.0,
+      "n": 1250,
+      "score": 0.6696
+    }
+  },
+  "by_source_dataset": {},
+  "mode": "teacher",
+  "max_new_tokens": 32,
+  "elapsed_seconds": 464.83
+}

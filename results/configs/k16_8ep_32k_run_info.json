@@ -1,0 +1,12 @@
+{
+  "data_dir": "$VLM_DATA_DIR",
+  "ks": "4,4,4,4",
+  "stages": 4,
+  "epochs": 8,
+  "batch_size": 8,
+  "cache": true,
+  "micro_batch": 2,
+  "num_workers": 4,
+  "highres": "500 2K + 500 4K",
+  "started": "2026-12-29 23:18:35"
+}

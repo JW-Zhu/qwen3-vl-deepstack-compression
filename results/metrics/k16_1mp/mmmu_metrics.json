@@ -1,0 +1,53 @@
+{
+  "rows": 1050,
+  "score_sum": 394.0,
+  "accuracy": 0.37523809523809526,
+  "accuracy_percent": 37.5238,
+  "truncated": 112,
+  "by_question_type": {
+    "multiple-choice": {
+      "accuracy": 0.3967611336032389,
+      "n": 988
+    },
+    "open": {
+      "accuracy": 0.03225806451612903,
+      "n": 62
+    }
+  },
+  "by_category": {
+    "Art & Design": {
+      "accuracy": 0.39285714285714285,
+      "n": 140
+    },
+    "Business": {
+      "accuracy": 0.3142857142857143,
+      "n": 175
+    },
+    "Health & Medicine": {
+      "accuracy": 0.38285714285714284,
+      "n": 175
+    },
+    "Humanities & Social Science": {
+      "accuracy": 0.5928571428571429,
+      "n": 140
+    },
+    "Science": {
+      "accuracy": 0.3314285714285714,
+      "n": 175
+    },
+    "Tech & Engineering": {
+      "accuracy": 0.31020408163265306,
+      "n": 245
+    }
+  },
+  "mode": "compressed",
+  "checkpoint_dir": "results/visual_v3_k16_8ep_32k_cached",
+  "ks": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "max_new_tokens": 64,
+  "elapsed_seconds": 352.55
+}
