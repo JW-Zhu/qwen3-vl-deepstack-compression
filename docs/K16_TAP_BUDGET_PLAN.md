@@ -73,6 +73,8 @@ Before Phase 1:
 
 The two protocols must not be mixed. If HR-16MP training is infeasible, the strongest defensible plan is Base-1MP for all 13 allocations plus a clearly labelled high-resolution generalization test; it is not a high-resolution training claim.
 
+In particular, the current 1MP-trained K16 **cannot become a high-resolution result by switching only inference to 16MP**. The existing checkpoint can be evaluated at 16MP as a diagnostic of cross-resolution behavior, but any K16 model reported as a 16MP result must have its teacher cache and student stages trained under the 16MP protocol, and the uniform K16 baseline must be retrained under that same protocol.
+
 The 1,000 high-resolution inputs in the synthetic corpus are downscaled under Base-1MP. The smoke test should start from the actual `train_v3` manifest, not from a low-resolution placeholder.
 
 ## 5. Measurements
