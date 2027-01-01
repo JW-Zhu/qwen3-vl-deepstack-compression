@@ -72,17 +72,17 @@ Two explicit protocols are used from now on:
 | Protocol | `VLM_IMAGE_MAX_PIXELS` | Use |
 |---|---:|---|
 | Base-1MP | `1003520` | Current uniform K16 baseline and all 1MP comparisons |
-| HR-16MP | `16777216` | Resolution audit and future high-resolution experiments |
+| HR-16MP | `16777216` | Resolution audit and 16MP fixed-K allocation study |
 
 The model's preprocessor config advertises a longest edge of 16,777,216 pixels. At 16MP, a 2048×1152 input produces grid `[1,72,128]`; a 3840×2160 input produces grid `[1,136,240]`. At the 1MP cap, both produce `[1,46,82]`.
 
 Historical 1MP results were produced with the effective processor cap. The canonical scripts now set `VLM_IMAGE_MAX_PIXELS=1003520` explicitly for the Base-1MP protocol and `16777216` explicitly for the HR-16MP protocol. Never compare a Base-1MP model with an HR-16MP reference without labelling the mismatch.
 
-### 4.1 High-resolution training variant (run in progress)
+### 4.1 High-resolution training variant
 
 The first HR-16MP K16 training variant keeps the 500 2K images and 50 of the 500 4K images (stratified 15/10/10/10/5 across the dense-text/table/chart/objects/diagram subtypes; seed 20261230). It uses 28,542 training images and the same 3,008 validation images. Thus the variant contains **31,550 images total**, 550 of them high-resolution, not the full 32,000-image base corpus.
 
-The variant was launched on 2026-12-30 and uses the same 8-epoch/stage student recipe with `batch_size=8`, `cache_micro_batch=1`, and `VLM_IMAGE_MAX_PIXELS=16777216`. No result is available yet.
+The variant was launched on 2026-12-30 and uses the same 8-epoch/stage student recipe with `batch_size=8`, `cache_micro_batch=1`, and `VLM_IMAGE_MAX_PIXELS=16777216`. Five K16 allocations have been trained and evaluated under this protocol: uniform `(4,4,4,4)`, `(6,6,3,1)`, `(5,4,4,3)`, `(6,6,2,2)` and `(1,3,6,6)`. All use `init_mode=first`. Results are in [RESULTS.md](RESULTS.md) and `../results/summary/16mp_allocation_comparison.md`.
 
 ## 5. Evaluation set and metrics
 

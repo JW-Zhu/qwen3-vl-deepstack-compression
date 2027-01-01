@@ -4,7 +4,7 @@ All numbers below use the canonical protocol in [PROTOCOL.md](PROTOCOL.md). Raw 
 
 ## 1. Uniform K16 at base resolution (1MP)
 
-The K16 model uses 32K synthetic training images, `K=(4,4,4,4)`, 8 epochs per stage, 4 stages. The teacher B0 reference uses the same local 1MP evaluation protocol. OCRBench and POPE are excluded.
+The base K16 model uses 32K synthetic training images, `K=(4,4,4,4)`, 8 epochs per stage and four stages. The B0 reference uses the same local 1MP evaluation protocol. OCRBench and POPE are excluded.
 
 | Benchmark | B0 (1MP) | K16 (1MP) | Retention | Delta |
 |---|---:|---:|---:|---:|
@@ -19,13 +19,13 @@ The K16 model uses 32K synthetic training images, `K=(4,4,4,4)`, 8 epochs per st
 | MMMU_DEV_VAL | 39.05 | 37.52 | 96.1% | -1.52 |
 
 - Macro benchmark score: B0 **62.89**, K16 **46.29**.
-- Macro retention (mean of the nine per-benchmark retention percentages): **75.1%**.
+- Macro retention: **75.1%**.
 
-This is the current headline result. It is also the main negative result: the uniform compressed model loses 24.9 points of macro retention, with large drops on MMBench, VStarBench and RealWorldQA. This motivates the DeepStack tap-budget study.
+This was the first negative result and motivated the fixed-K allocation study.
 
 ## 2. Resolution audit: B0 at 1MP versus 16MP
 
-The same teacher model and prompts were evaluated with two explicit pixel caps. This is an inference-only resolution comparison, not a K16 result.
+The same teacher model and prompts were evaluated with two explicit pixel caps. This is an inference-only comparison, not a K16 result.
 
 | Benchmark | B0 (1MP) | B0 (16MP) | Delta |
 |---|---:|---:|---:|
@@ -40,23 +40,71 @@ The same teacher model and prompts were evaluated with two explicit pixel caps. 
 | MMMU_DEV_VAL | 39.05 | 39.33 | +0.29 |
 
 - Macro benchmark score: 1MP **62.89**, 16MP **65.34**.
-- The effect is concentrated in high-resolution benchmarks. This is why the earlier 1MP results are not a valid high-resolution protocol.
-- A 16MP uniform K16 run is in progress (500 2K + 50 4K; 28,542 train images). A K16-vs-16MP-B0 result is not available yet. For reference only, plugging the 1MP K16 numbers into the 16MP B0 denominators would give 72.8% macro retention; that number is not a valid compressed-model result and is not used as a claim.
+- The effect is concentrated in high-resolution benchmarks. The earlier 1MP numbers are not a valid high-resolution claim.
 
-## 3. Visual feature reconstruction for K16
+## 3. 16MP fixed-K=16 allocation study
 
-The visual feature evaluation uses all 3,008 synthetic validation images, 1,169,150 merged tokens.
+Five K16 allocations were trained with the same 16MP protocol and the same 31,550-image training variant:
 
-| Tap | Merged rel-L2 | Merged cosine | Raw rel-L2 |
-|---|---:|---:|---:|
-| G1 (after block 6) | 0.0855 | 0.9957 | 0.1116 |
-| G2 (after block 12) | 0.2227 | 0.9693 | 0.1694 |
-| G3 (after block 18) | 0.2263 | 0.9688 | 0.2182 |
-| G4 (after block 24) | 0.2430 | 0.9679 | 0.3050 |
+- 500 2K + 50 4K high-resolution images; 450 of 500 4K images were not used;
+- 28,542 train / 3,008 validation images;
+- first-k initialization, four stages, 8 epochs/stage;
+- single training seed per allocation.
 
-The feature error is lowest at the first tap and rises at the later taps, but downstream benchmark loss is not simply ordered by feature error. This is one reason the next study measures both per-tap feature error and downstream Pareto, rather than selecting an allocation from feature loss alone.
+| Benchmark | B0 16MP | uniform `(4,4,4,4)` | `(6,6,3,1)` | `(5,4,4,3)` | `(6,6,2,2)` | `(1,3,6,6)` |
+|---|---:|---:|---:|---:|---:|---:|
+| ChartQA | 80.56 | 62.24 | 61.80 | 61.84 | 57.36 | 27.48 |
+| AI2D_TEST | 73.64 | 65.25 | 64.93 | 64.12 | 63.24 | 59.46 |
+| MMStar | 53.80 | 40.47 | **44.73** | 40.40 | 42.40 | 36.00 |
+| RealWorldQA | 65.62 | 47.45 | **51.37** | 48.24 | 49.80 | 41.18 |
+| HallusionBench (Avg) | 47.39 | **39.45** | 39.10 | 37.32 | 36.28 | 34.31 |
+| MMBench_DEV_EN_V11 | 83.02 | 50.33 | **56.15** | 49.94 | 54.18 | 40.89 |
+| HRBench4K | 70.38 | 46.50 | **53.62** | 48.88 | 52.12 | 38.62 |
+| VStarBench | 74.35 | 34.55 | **56.02** | 38.74 | 48.69 | 33.51 |
+| MMMU_DEV_VAL | 39.33 | 37.81 | **38.57** | 37.81 | **38.57** | 37.81 |
+| **9-benchmark average** | **65.34** | **47.12** | **51.81** | **47.48** | **49.18** | **38.81** |
 
-## 4. Efficiency under the 1MP-capped protocol
+Retention is `100 * K16 / B0` per benchmark (where applicable); the macro values below are means of per-benchmark retention.
+
+| Metric | uniform | `(6,6,3,1)` | `(5,4,4,3)` | `(6,6,2,2)` | `(1,3,6,6)` |
+|---|---:|---:|---:|---:|---:|
+| 9-benchmark macro retention | 74.0% | **80.7%** | 74.3% | 76.8% | 62.5% |
+| High-res subset retention | 56.3% | **75.8%** | 60.8% | 69.8% | 50.0% |
+| General subset retention | 79.1% | **82.1%** | 78.2% | 78.8% | 66.0% |
+
+The subset averages in the table are computed from the per-benchmark retention values. The combined artifact is `results/summary/16mp_allocation_comparison.md`.
+
+### Findings
+
+1. **Tap allocation matters.** At the same total K=16 and same training data, the 9-benchmark average ranges from 38.81 to 51.81.
+2. **The shallow-heavy allocation `(6,6,3,1)` is the current best.** It improves over uniform from 47.12 to 51.81 average and from 74.0% to 80.7% macro retention.
+3. **The high-resolution gain is much larger than the general gain.** High-res retention rises from 56.3% to 75.8%; general retention from 79.1% to 82.1%.
+4. **The opposite extreme is much worse.** `(1,3,6,6)` falls to 38.81 average and 62.5% macro retention, with ChartQA at 27.48.
+5. **The near-uniform transfer is weak.** `(5,4,4,3)` moves the average only from 47.12 to 47.48 and slightly lowers general retention.
+6. **Moving one block from G3 to G4 also hurts.** `(6,6,2,2)` (49.18) is below `(6,6,3,1)` (51.81), so the gain is not explained by simply giving G4 more capacity.
+
+### Limitations
+
+- Single seed; no confidence intervals or per-question paired tests yet.
+- 450 4K images were removed for training speed; the 16MP variant uses 31,550 images, not the full 32K base corpus.
+- No 16MP efficiency measurement yet.
+- No budget-matched WRP B3 baseline at 16MP yet.
+- First-k is the fixed block-selection rule; WRP-selected or spread block choices are not tested in this table.
+
+## 4. Visual feature reconstruction at 16MP
+
+Merged relative L2 error on the 3,008-image validation split:
+
+| Tap | uniform | `(6,6,3,1)` | `(5,4,4,3)` | `(6,6,2,2)` | `(1,3,6,6)` |
+|---|---:|---:|---:|---:|---:|
+| G1 | 0.0871 | 0.0237 | 0.0718 | 0.0239 | 0.2459 |
+| G2 | 0.2251 | 0.0791 | 0.2180 | 0.0793 | 0.3153 |
+| G3 | 0.2286 | 0.1870 | 0.2226 | 0.2185 | 0.2661 |
+| G4 | 0.2438 | 0.2510 | 0.2461 | 0.2272 | 0.2543 |
+
+Lower feature error does not monotonically translate into better downstream accuracy: the best configuration does not have the lowest G4 error, and the G4 feature error ordering alone cannot explain the benchmark table.
+
+## 5. Efficiency under the 1MP-capped protocol
 
 Hardware: NVIDIA A800-SXM4-40GB, one GPU, fp16, SDPA, batch size 1. Full raw records are in `results/efficiency/b0_teacher_1mp_cap.json` and `results/efficiency/k16_compressed_1mp_cap.json`.
 
@@ -68,33 +116,37 @@ Hardware: NVIDIA A800-SXM4-40GB, one GPU, fp16, SDPA, batch size 1. Full raw rec
 | 3840×2160 | 46×82 (capped) | 40.45 | 29.12 | 1.39× | 206.46 | 196.48 |
 
 - Peak allocated model weights: B0 4,058.96 MB, K16 3,866.76 MB.
-- Model load time: B0 5.42 s, K16 7.18 s (K16 requires loading and assembling four stage checkpoints).
-- Generation throughput is essentially unchanged at about 36 tokens/s, because only the visual tower is compressed.
-- The 2048×1152 and 3840×2160 rows are **not** true high-resolution measurements: the 1MP processor cap maps both to grid `[1,46,82]`. There is no valid high-resolution efficiency result yet.
+- Model load time: B0 5.42 s, K16 7.18 s.
+- Generation throughput is essentially unchanged at about 36 tokens/s.
+- The 2048×1152 and 3840×2160 rows are **not** true high-resolution measurements: the 1MP processor cap maps both to grid `[1,46,82]`. There is no valid 16MP efficiency result yet.
 
-## 5. Archived exploratory run: WRP-global `(6,6,3,1)`
+## 6. Archived exploratory run: WRP-global `(6,6,3,1)`
 
-An earlier weight-only global pruning selection produced stage budgets `(6,6,3,1)`. It is not a budget-matched K16 baseline and must not be reported as B3. Its raw metrics are kept in `results/metrics/wrp_global_6_6_3_1/` to preserve the record.
+An earlier weight-only global pruning selection produced stage budgets `(6,6,3,1)`. It is not a budget-matched K16 baseline and must not be reported as B3. Its raw metrics are kept in `results/metrics/wrp_global_6_6_3_1/`. Against the 1MP B0 reference it gives approximately 63.2% macro retention; it is not used in the main comparison. The intended budget-matched B3 baseline would need to retain 4/4/4/4 blocks, or otherwise define a new controlled training target; that experiment has not been run.
 
-Against the 1MP B0 reference it gives approximately 63.2% macro retention; it is not used in the main comparison. The intended budget-matched B3 baseline would need to retain 4/4/4/4 blocks, or otherwise define a new controlled training target; that experiment has not been run.
-
-## 6. What the current results do and do not support
+## 7. What the results do and do not support
 
 Supported:
 
-- The DeepStack interface is preserved by the current segmentation and frozen mergers.
-- Uniform K16 is a hard negative baseline: retaining 16 of 24 visual blocks in this setting loses substantial downstream accuracy.
+- Preserving four DeepStack segments and training independent student segments can compress the visual tower.
 - The 1MP image-processor cap was a serious protocol defect for high-resolution claims.
-- Student segmentation can be trained and assembled; the ViT and end-to-end prefill timing improve at base resolution.
+- At fixed K=16 under the 16MP protocol, tap allocation has a large effect and `(6,6,3,1)` is the current best tested allocation.
+- The shallow-heavy extreme beats uniform, and the mirror extreme is much worse.
 
 Not yet supported:
 
-- That the current method is competitive or publication-ready.
-- That a non-uniform DeepStack budget allocation improves the Pareto frontier.
-- That any observed gain would survive a 16MP protocol.
+- That `(6,6,3,1)` is the global optimum over all 125 ordered K16 allocations.
+- That the effect survives multi-seed replication.
+- That the result generalizes to another backbone.
+- That DeepStack interface preservation is the causal reason, rather than generic depth allocation.
 - That the LLM-level alignment or full-model output alignment works; it is not implemented here.
 - That the WRP-global selection is a valid B3 comparison.
 
-## 7. Next decision
+## 8. Next decisions
 
-The 16MP uniform K16 baseline run is in progress. The fixed-K=16 tap-budget study in [K16_TAP_BUDGET_PLAN.md](K16_TAP_BUDGET_PLAN.md) starts after the resolution/feasibility gate; it does not assume that a model trained at 1MP can answer a 16MP claim.
+1. Lock the final data protocol (31,550 high-res subset versus full 32K with 1,000 high-res images).
+2. Run the near-optimum neighbor `(6,5,4,1)`.
+3. Add budget-matched WRP B3 and a training-free direct-cut baseline.
+4. Add multi-seed replication for uniform, `(6,6,3,1)`, and the next best allocation.
+5. Add 16MP efficiency and interface-ablation controls.
+6. Add a second backbone before claiming generality.

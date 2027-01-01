@@ -4,19 +4,30 @@ Research code and experiment notes for **visual-tower depth compression that pre
 
 The training corpus is programmatically generated: no external instruction-tuning or task-training images are used.
 
-> **Status: research preview, 2026-12-30.** The mainline is in progress; this snapshot documents the protocol, the current intermediate results, a resolution-protocol defect, and the next fixed-K=16 study.
+> **Status: research preview, 2027-01-01.** The 16MP fixed-K=16 allocation study now has five trained points. The mainline is in progress; results are single-seed and the paper-level controls are still being added.
 
 ## Current findings
 
-- **Training data:** 32,000 synthetic images (28,992 train / 3,008 validation) across 8 visual families, plus 112,000 programmatically generated question-answer pairs. The current visual-only distillation consumes the images; the QA pipeline is not used for LLM-level alignment in this snapshot.
+- **Training data:** the base 1MP study uses 32,000 synthetic images (28,992 train / 3,008 validation) across 8 visual families, plus 112,000 programmatically generated QA pairs. The 16MP allocation study uses 31,550 images (28,542 train / 3,008 validation): 500 2K images and 50 of the 500 4K images; 450 4K images were dropped.
 - **Model:** Qwen3-VL-2B-Instruct. Vision tower depth 24, hidden size 1024, four DeepStack stages of 6 blocks; LLM hidden size 2048 and FFN intermediate size 6144.
-- **Baseline:** uniform K16, `K=(4,4,4,4)`, 8 epochs per stage, four stages.
-- **Result:** **75.1% macro retention** on the 9-benchmark main set at the base-resolution (1MP) protocol. This is an intermediate negative result that motivates the tap-budget study.
-- **Resolution audit:** the same B0 teacher at 16MP gains **+12.75** on HRBench4K and **+7.33** on VStarBench over the 1MP protocol. The cause was a hidden image-processor cap at 1,003,520 pixels. A 16MP uniform K16 run is in progress (500 2K + 50 4K images; 28,542 train / 3,008 validation images); no 16MP K16 result exists yet.
+- **Base-resolution result:** uniform K16 `(4,4,4,4)` has **75.1% macro retention** at 1MP and is not a competitive compressed model yet.
+- **16MP allocation study:** five K16 allocations were trained and evaluated under the same 16MP, 31,550-image protocol. `(6,6,3,1)` is the best: **51.81** 9-benchmark average, **80.7%** macro retention. The uniform `(4,4,4,4)` average is 47.12 / 74.0%; `(6,6,2,2)` is 49.18 / 76.8%; `(5,4,4,3)` is 47.48 / 74.3%; and the deep-heavy mirror `(1,3,6,6)` is 38.81 / 62.5%.
+- **High-resolution detail:** `(6,6,3,1)` keeps **75.8%** of the 16MP B0 high-resolution subset, versus 56.3% for uniform K16 and 50.0% for `(1,3,6,6)`.
+- **Resolution audit:** the same B0 teacher at 16MP gains **+12.75** on HRBench4K and **+7.33** on VStarBench over the 1MP protocol. The cause was a hidden image-processor cap at 1,003,520 pixels.
 - **Efficiency:** measured under the capped protocol, ViT time is reduced by ~22–28% (B0/K16 speedup 1.29–1.39×) and end-to-end TTFT is 4–9% lower; decode throughput is unchanged. The nominal 2K/4K efficiency rows are not true 2K/4K rows because of the same cap.
 - **Withdrawn exploratory run:** a global weight-only WRP selection with `K=(6,6,3,1)` is archived for transparency. It is **not** the budget-matched B3 baseline and must not be used as one.
 
-Full tables: [docs/RESULTS.md](docs/RESULTS.md). The fixed-K study design is in [docs/K16_TAP_BUDGET_PLAN.md](docs/K16_TAP_BUDGET_PLAN.md).
+16MP allocation results (same 31,550-image protocol, one seed; B0 16MP 9-benchmark average is 65.34):
+
+| Allocation | 9-benchmark average | Macro retention | High-res retention | General retention |
+|---|---:|---:|---:|---:|
+| uniform `(4,4,4,4)` | 47.12 | 74.0% | 56.3% | 79.1% |
+| `(6,6,3,1)` | **51.81** | **80.7%** | **75.8%** | **82.1%** |
+| `(5,4,4,3)` | 47.48 | 74.3% | 60.8% | 78.2% |
+| `(6,6,2,2)` | 49.18 | 76.8% | 69.8% | 78.8% |
+| `(1,3,6,6)` | 38.81 | 62.5% | 50.0% | 66.0% |
+
+Full tables: [docs/RESULTS.md](docs/RESULTS.md) and [`results/summary/16mp_allocation_comparison.md`](results/summary/16mp_allocation_comparison.md). The fixed-K study design and current status are in [docs/K16_TAP_BUDGET_PLAN.md](docs/K16_TAP_BUDGET_PLAN.md).
 
 ## Method sketch
 
@@ -41,15 +52,15 @@ flowchart LR
 
 Only the four student segments are optimized (including the attention and MLP inside those blocks); the LLM, DeepStack mergers, patch embedding and all other components remain frozen in the current snapshot. There is no LLM-output-level distillation yet.
 
-## Next study: fixed K=16 tap-budget allocation
+## Current study: fixed K=16 tap-budget allocation
 
-The planned study moves one block at a time between DeepStack stages while holding total `K=16`. The primary design is the uniform allocation plus all 12 directed one-block transfers, for 13 valid allocations. The design is implemented and unit-tested in [`code/k16_budget_design.py`](code/k16_budget_design.py).
+The study moves blocks between DeepStack stages while holding total `K=16`. The original 13-point local design (uniform plus all 12 directed one-block transfers) is implemented and unit-tested in [`code/k16_budget_design.py`](code/k16_budget_design.py). After the initial 16MP results showed a strongly nonlinear gain at the shallow-heavy end, the 16MP runs also included the extreme mirror `(1,3,6,6)` and the neighbor `(6,6,2,2)`.
 
 The main question is:
 
 > Which DeepStack exit is sensitive to losing depth, and does a non-uniform allocation yield a better high-resolution / general-understanding Pareto point than `(4,4,4,4)`?
 
-The plan separates the **base-resolution protocol (1MP)** from the **high-resolution protocol (16MP)** and requires a resolution and training-feasibility gate before the allocation sweep. See [docs/K16_TAP_BUDGET_PLAN.md](docs/K16_TAP_BUDGET_PLAN.md).
+The plan separates the **base-resolution protocol (1MP)** from the **high-resolution protocol (16MP)**. Under the 16MP protocol, B0 is the 16MP teacher reference and all K16 rows use the same 31,550-image training variant.
 
 ## Repository layout
 
@@ -97,8 +108,10 @@ The current scripts require `lmms-eval` scoring files under `LMMS_EVAL_ROOT` and
 
 ## Known limitations
 
-- Uniform K16 has 75.1% macro retention at 1MP and is not a competitive compressed model yet.
-- The 16MP K16 run is in progress; there is no 16MP K16-vs-B0 result yet.
+- Uniform K16 has 75.1% macro retention at 1MP; even the best current 16MP allocation, `(6,6,3,1)`, is at 80.7% macro retention and still below B0.
+- All 16MP allocation results are single-seed. The main pairs need multi-seed replication.
+- The 16MP protocol uses 31,550 images, not the full 32,000 base corpus; 450 4K images are not used.
+- No budget-matched B3 baseline, no training-free direct-cut baseline, no interface ablation, and no 16MP efficiency result are included yet.
 - The current method has not been isolated from the student-replacement and supervised-reconstruction components; the interface-preservation contribution still needs an ablation.
 - The 32K synthetic generator and the 112K QA generator are not part of this public snapshot. The numbers are reproducible only with the original data assets.
 - The WRP-global run and the earlier 30K/4-epoch K16 run are historical/exploratory and are not part of the main comparison.

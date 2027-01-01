@@ -1,0 +1,339 @@
+{
+  "protocol": {
+    "image_max_pixels": 16777216,
+    "train_images": 28542,
+    "val_images": 3008,
+    "highres_train_images": 550,
+    "highres_selection": "500 2K + 50 4K (450 of 500 4K dropped)",
+    "b0": "Qwen3-VL-2B-Instruct teacher, 16MP",
+    "excluded": [
+      "OCRBench",
+      "POPE"
+    ],
+    "init_mode": "first",
+    "epochs_per_stage": 8
+  },
+  "models": [
+    {
+      "id": "uniform_4444",
+      "ks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "rows": [
+        {
+          "benchmark": "ChartQA",
+          "score": 62.24,
+          "retention_percent": 77.26
+        },
+        {
+          "benchmark": "AI2D_TEST",
+          "score": 65.2526,
+          "retention_percent": 88.61
+        },
+        {
+          "benchmark": "MMStar",
+          "score": 40.4667,
+          "retention_percent": 75.22
+        },
+        {
+          "benchmark": "RealWorldQA",
+          "score": 47.451,
+          "retention_percent": 72.31
+        },
+        {
+          "benchmark": "HallusionBench (Avg)",
+          "score": 39.4549,
+          "retention_percent": 83.26
+        },
+        {
+          "benchmark": "MMBench_DEV_EN_V11",
+          "score": 50.3281,
+          "retention_percent": 60.62
+        },
+        {
+          "benchmark": "HRBench4K",
+          "score": 46.5,
+          "retention_percent": 66.07
+        },
+        {
+          "benchmark": "VStarBench",
+          "score": 34.555,
+          "retention_percent": 46.48
+        },
+        {
+          "benchmark": "MMMU_DEV_VAL",
+          "score": 37.8095,
+          "retention_percent": 96.13
+        }
+      ],
+      "macro_benchmark": 47.1175,
+      "macro_retention_percent": 74.0,
+      "highres_macro": 40.5275,
+      "highres_retention_percent": 56.27,
+      "general_macro": 49.0004,
+      "general_retention_percent": 79.06
+    },
+    {
+      "id": "6631",
+      "ks": [
+        6,
+        6,
+        3,
+        1
+      ],
+      "rows": [
+        {
+          "benchmark": "ChartQA",
+          "score": 61.8,
+          "retention_percent": 76.71
+        },
+        {
+          "benchmark": "AI2D_TEST",
+          "score": 64.9288,
+          "retention_percent": 88.17
+        },
+        {
+          "benchmark": "MMStar",
+          "score": 44.7333,
+          "retention_percent": 83.15
+        },
+        {
+          "benchmark": "RealWorldQA",
+          "score": 51.3725,
+          "retention_percent": 78.29
+        },
+        {
+          "benchmark": "HallusionBench (Avg)",
+          "score": 39.1006,
+          "retention_percent": 82.51
+        },
+        {
+          "benchmark": "MMBench_DEV_EN_V11",
+          "score": 56.1526,
+          "retention_percent": 67.64
+        },
+        {
+          "benchmark": "HRBench4K",
+          "score": 53.625,
+          "retention_percent": 76.2
+        },
+        {
+          "benchmark": "VStarBench",
+          "score": 56.0209,
+          "retention_percent": 75.35
+        },
+        {
+          "benchmark": "MMMU_DEV_VAL",
+          "score": 38.5714,
+          "retention_percent": 98.06
+        }
+      ],
+      "macro_benchmark": 51.8117,
+      "macro_retention_percent": 80.68,
+      "highres_macro": 54.8229,
+      "highres_retention_percent": 75.78,
+      "general_macro": 50.9513,
+      "general_retention_percent": 82.08
+    },
+    {
+      "id": "5443",
+      "ks": [
+        5,
+        4,
+        4,
+        3
+      ],
+      "rows": [
+        {
+          "benchmark": "ChartQA",
+          "score": 61.84,
+          "retention_percent": 76.76
+        },
+        {
+          "benchmark": "AI2D_TEST",
+          "score": 64.1192,
+          "retention_percent": 87.07
+        },
+        {
+          "benchmark": "MMStar",
+          "score": 40.4,
+          "retention_percent": 75.09
+        },
+        {
+          "benchmark": "RealWorldQA",
+          "score": 48.2353,
+          "retention_percent": 73.51
+        },
+        {
+          "benchmark": "HallusionBench (Avg)",
+          "score": 37.3153,
+          "retention_percent": 78.75
+        },
+        {
+          "benchmark": "MMBench_DEV_EN_V11",
+          "score": 49.9385,
+          "retention_percent": 60.15
+        },
+        {
+          "benchmark": "HRBench4K",
+          "score": 48.875,
+          "retention_percent": 69.45
+        },
+        {
+          "benchmark": "VStarBench",
+          "score": 38.7435,
+          "retention_percent": 52.11
+        },
+        {
+          "benchmark": "MMMU_DEV_VAL",
+          "score": 37.8095,
+          "retention_percent": 96.13
+        }
+      ],
+      "macro_benchmark": 47.4751,
+      "macro_retention_percent": 74.34,
+      "highres_macro": 43.8092,
+      "highres_retention_percent": 60.78,
+      "general_macro": 48.5225,
+      "general_retention_percent": 78.21
+    },
+    {
+      "id": "6622",
+      "ks": [
+        6,
+        6,
+        2,
+        2
+      ],
+      "rows": [
+        {
+          "benchmark": "ChartQA",
+          "score": 57.36,
+          "retention_percent": 71.2
+        },
+        {
+          "benchmark": "AI2D_TEST",
+          "score": 63.2448,
+          "retention_percent": 85.88
+        },
+        {
+          "benchmark": "MMStar",
+          "score": 42.4,
+          "retention_percent": 78.81
+        },
+        {
+          "benchmark": "RealWorldQA",
+          "score": 49.8039,
+          "retention_percent": 75.9
+        },
+        {
+          "benchmark": "HallusionBench (Avg)",
+          "score": 36.276,
+          "retention_percent": 76.55
+        },
+        {
+          "benchmark": "MMBench_DEV_EN_V11",
+          "score": 54.1838,
+          "retention_percent": 65.27
+        },
+        {
+          "benchmark": "HRBench4K",
+          "score": 52.125,
+          "retention_percent": 74.07
+        },
+        {
+          "benchmark": "VStarBench",
+          "score": 48.6911,
+          "retention_percent": 65.49
+        },
+        {
+          "benchmark": "MMMU_DEV_VAL",
+          "score": 38.5714,
+          "retention_percent": 98.06
+        }
+      ],
+      "macro_benchmark": 49.184,
+      "macro_retention_percent": 76.8,
+      "highres_macro": 50.4081,
+      "highres_retention_percent": 69.78,
+      "general_macro": 48.8343,
+      "general_retention_percent": 78.81
+    },
+    {
+      "id": "1366",
+      "ks": [
+        1,
+        3,
+        6,
+        6
+      ],
+      "rows": [
+        {
+          "benchmark": "ChartQA",
+          "score": 27.48,
+          "retention_percent": 34.11
+        },
+        {
+          "benchmark": "AI2D_TEST",
+          "score": 59.456,
+          "retention_percent": 80.74
+        },
+        {
+          "benchmark": "MMStar",
+          "score": 36.0,
+          "retention_percent": 66.91
+        },
+        {
+          "benchmark": "RealWorldQA",
+          "score": 41.1765,
+          "retention_percent": 62.75
+        },
+        {
+          "benchmark": "HallusionBench (Avg)",
+          "score": 34.3148,
+          "retention_percent": 72.42
+        },
+        {
+          "benchmark": "MMBench_DEV_EN_V11",
+          "score": 40.8942,
+          "retention_percent": 49.26
+        },
+        {
+          "benchmark": "HRBench4K",
+          "score": 38.625,
+          "retention_percent": 54.88
+        },
+        {
+          "benchmark": "VStarBench",
+          "score": 33.5079,
+          "retention_percent": 45.07
+        },
+        {
+          "benchmark": "MMMU_DEV_VAL",
+          "score": 37.8095,
+          "retention_percent": 96.13
+        }
+      ],
+      "macro_benchmark": 38.8071,
+      "macro_retention_percent": 62.47,
+      "highres_macro": 36.0665,
+      "highres_retention_percent": 49.98,
+      "general_macro": 39.5901,
+      "general_retention_percent": 66.05
+    }
+  ],
+  "b0": {
+    "ChartQA": 80.56,
+    "AI2D_TEST": 73.6399,
+    "MMStar": 53.8,
+    "RealWorldQA": 65.6209,
+    "HallusionBench (Avg)": 47.3861,
+    "MMBench_DEV_EN_V11": 83.0189,
+    "HRBench4K": 70.375,
+    "VStarBench": 74.3455,
+    "MMMU_DEV_VAL": 39.3333
+  }
+}

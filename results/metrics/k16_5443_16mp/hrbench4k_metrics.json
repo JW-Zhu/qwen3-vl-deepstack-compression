@@ -1,0 +1,45 @@
+{
+  "rows": 800,
+  "score_sum": 391.0,
+  "accuracy": 0.48875,
+  "accuracy_percent": 48.875,
+  "truncated": 6,
+  "by_cycle_category": {
+    "0": {
+      "accuracy": 0.525,
+      "n": 200
+    },
+    "1": {
+      "accuracy": 0.435,
+      "n": 200
+    },
+    "2": {
+      "accuracy": 0.575,
+      "n": 200
+    },
+    "3": {
+      "accuracy": 0.42,
+      "n": 200
+    }
+  },
+  "by_category": {
+    "cross": {
+      "accuracy": 0.4425,
+      "n": 400
+    },
+    "single": {
+      "accuracy": 0.535,
+      "n": 400
+    }
+  },
+  "mode": "compressed",
+  "checkpoint_dir": "results/visual_v3_k16_5443_16mp_hr50_8ep_cached",
+  "ks": [
+    5,
+    4,
+    4,
+    3
+  ],
+  "max_new_tokens": 16,
+  "elapsed_seconds": 2374.77
+}

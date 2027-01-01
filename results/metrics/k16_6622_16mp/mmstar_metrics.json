@@ -1,0 +1,43 @@
+{
+  "rows": 1500,
+  "score_sum": 636.0,
+  "accuracy": 0.424,
+  "accuracy_percent": 42.4,
+  "truncated": 25,
+  "by_category": {
+    "coarse perception": {
+      "accuracy": 0.528,
+      "n": 250
+    },
+    "fine-grained perception": {
+      "accuracy": 0.4,
+      "n": 250
+    },
+    "instance reasoning": {
+      "accuracy": 0.464,
+      "n": 250
+    },
+    "logical reasoning": {
+      "accuracy": 0.38,
+      "n": 250
+    },
+    "math": {
+      "accuracy": 0.432,
+      "n": 250
+    },
+    "science & technology": {
+      "accuracy": 0.34,
+      "n": 250
+    }
+  },
+  "mode": "compressed",
+  "checkpoint_dir": "results/visual_v3_k16_6622_16mp_hr50_8ep_cached",
+  "ks": [
+    6,
+    6,
+    2,
+    2
+  ],
+  "max_new_tokens": 16,
+  "elapsed_seconds": 209.36
+}

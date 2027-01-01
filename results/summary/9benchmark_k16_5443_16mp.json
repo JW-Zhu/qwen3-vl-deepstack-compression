@@ -1,0 +1,119 @@
+{
+  "generated_at": "2027-01-01T00:27:40",
+  "label": "K16=(5,4,4,3) first-k",
+  "protocol": {
+    "K16": "16MP, 500 2K + 50 4K high-res subset, 31,550 images",
+    "B0": "Qwen3-VL-2B-Instruct, 16MP teacher reference",
+    "image_max_pixels": 16777216,
+    "excluded": [
+      "OCRBench",
+      "POPE"
+    ]
+  },
+  "rows": [
+    {
+      "benchmark": "ChartQA",
+      "metric": "score",
+      "b0_16mp": 80.56,
+      "k16_16mp": 61.84,
+      "retention_percent": 76.76,
+      "delta": -18.72,
+      "group": "general"
+    },
+    {
+      "benchmark": "AI2D_TEST",
+      "metric": "accuracy_percent",
+      "b0_16mp": 73.6399,
+      "k16_16mp": 64.1192,
+      "retention_percent": 87.07,
+      "delta": -9.52,
+      "group": "general"
+    },
+    {
+      "benchmark": "MMStar",
+      "metric": "accuracy_percent",
+      "b0_16mp": 53.8,
+      "k16_16mp": 40.4,
+      "retention_percent": 75.09,
+      "delta": -13.4,
+      "group": "general"
+    },
+    {
+      "benchmark": "RealWorldQA",
+      "metric": "accuracy_percent",
+      "b0_16mp": 65.6209,
+      "k16_16mp": 48.2353,
+      "retention_percent": 73.51,
+      "delta": -17.39,
+      "group": "general"
+    },
+    {
+      "benchmark": "HallusionBench (Avg)",
+      "metric": "Avg",
+      "b0_16mp": 47.3861,
+      "k16_16mp": 37.3153,
+      "retention_percent": 78.75,
+      "delta": -10.07,
+      "group": "general"
+    },
+    {
+      "benchmark": "MMBench_DEV_EN_V11",
+      "metric": "accuracy_percent",
+      "b0_16mp": 83.0189,
+      "k16_16mp": 49.9385,
+      "retention_percent": 60.15,
+      "delta": -33.08,
+      "group": "general"
+    },
+    {
+      "benchmark": "HRBench4K",
+      "metric": "accuracy_percent",
+      "b0_16mp": 70.375,
+      "k16_16mp": 48.875,
+      "retention_percent": 69.45,
+      "delta": -21.5,
+      "group": "highres"
+    },
+    {
+      "benchmark": "VStarBench",
+      "metric": "accuracy_percent",
+      "b0_16mp": 74.3455,
+      "k16_16mp": 38.7435,
+      "retention_percent": 52.11,
+      "delta": -35.6,
+      "group": "highres"
+    },
+    {
+      "benchmark": "MMMU_DEV_VAL",
+      "metric": "accuracy_percent",
+      "b0_16mp": 39.3333,
+      "k16_16mp": 37.8095,
+      "retention_percent": 96.13,
+      "delta": -1.52,
+      "group": "general"
+    }
+  ],
+  "groups": {
+    "highres": {
+      "group": "highres",
+      "n": 2,
+      "b0_macro": 72.3603,
+      "k16_macro": 43.8092,
+      "macro_retention_percent": 60.78
+    },
+    "general": {
+      "group": "general",
+      "n": 7,
+      "b0_macro": 63.337,
+      "k16_macro": 48.5225,
+      "macro_retention_percent": 78.21
+    },
+    "all": {
+      "group": "all",
+      "n": 9,
+      "b0_macro": 65.3422,
+      "k16_macro": 47.4751,
+      "macro_retention_percent": 74.34
+    }
+  }
+}

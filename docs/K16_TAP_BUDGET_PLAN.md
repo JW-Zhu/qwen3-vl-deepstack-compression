@@ -1,8 +1,8 @@
 # Fixed-K=16 DeepStack Tap-Budget Study
 
-**Status: proposed, not run.** This is the next experiment for the mainline. It asks which DeepStack exit is sensitive to losing visual depth and whether a non-uniform K16 budget improves the high-resolution / general-understanding Pareto frontier.
+**Status: partially executed; focus revised on 2027-01-01.** It asks which DeepStack exit is sensitive to losing visual depth and whether a non-uniform K16 budget improves the high-resolution / general-understanding Pareto frontier.
 
-> **Update 2026-12-30:** a 16MP uniform K16 baseline run is in progress with the high-resolution subset 500 2K + 50 4K (28,542 train / 3,008 validation images). The 13-allocation sweep has not started.
+> **Update 2027-01-01:** five 16MP K16 allocations have been trained and evaluated: uniform `(4,4,4,4)`, `(6,6,3,1)`, `(5,4,4,3)`, `(6,6,2,2)` and `(1,3,6,6)`. All use the 31,550-image high-resolution variant, first-k initialization and one seed. `(6,6,3,1)` is the best current point (51.81 9-benchmark average, 80.7% macro retention, 75.8% high-res subset retention). The full 13-point local sweep below was not run: the large nonlinear gain toward `(6,6,3,1)` redirected the study to extreme/neighbor points. The section-3 table remains the original local design for reference.
 
 ## 1. Research question and hypotheses
 
@@ -17,10 +17,10 @@ Hypotheses:
 
 ## 2. Fixed factors
 
-All 13 allocations use the same:
+The original 13-allocation design would use the same:
 
 - Qwen3-VL-2B-Instruct teacher and frozen mergers;
-- 32K synthetic image corpus and the same train/validation split;
+- 32K synthetic image corpus and the same train/validation split (the actual 16MP runs use the 31,550-image high-resolution variant documented in [PROTOCOL.md](PROTOCOL.md));
 - staged raw+merged feature matching, 8 epochs per stage, seed 20261228;
 - batch size, optimizer, learning-rate schedule, feature weights and student initialization rule;
 - resolution protocol, evaluation prompts, scoring, and exclusion of OCRBench/POPE.
@@ -120,7 +120,7 @@ After the complete 12-transfer matrix:
 3. If the residuals show strong interactions, do not extrapolate aggressively; test the best one-block allocation under two extra seeds instead.
 4. For the final candidate(s), run two additional training seeds and report mean ± spread.
 
-The single-block design used all 13 allocations. Use the same seed for Phase 1; that is a screening design. Extra seeds are reserved for the finalists, not for every arm.
+The single-block design contains all 13 allocations. Use the same seed for Phase 1; that is a screening design. Extra seeds are reserved for the finalists, not for every arm.
 
 ## 7. Costs and ordering
 
@@ -160,3 +160,15 @@ In either case, the report should state what is *not* supported. The current rep
 - changing total K away from 16;
 - the global WRP `(6,6,3,1)` selection (not budget-matched);
 - the parked FFN expertization side line.
+
+## 10. Next priorities after the five 16MP runs
+
+The current best point is `(6,6,3,1)`. The evidence is already strongly directional, but it is single-seed and the 13-point local design was not completed. The next priorities are:
+
+1. **Near-optimum allocation:** run `(6,5,4,1)` to test whether G2 can give up one block to G3 while keeping G4 at 1. If it wins, continue local search; if not, stop allocation search.
+2. **Replication:** run at least a second and preferably a third seed for uniform, `(6,6,3,1)` and any new best.
+3. **Training-free baselines:** budget-matched WRP B3 `(4,4,4,4)` at 16MP and a direct first-k/no-recovery baseline.
+4. **Interface ablation:** four-tap supervision versus single/final-only supervision, and frozen versus trainable mergers.
+5. **16MP efficiency:** B0, uniform and the best allocation at 16MP.
+6. **Backbone generality:** repeat at least uniform versus `(6,6,3,1)` on one additional DeepStack VLM.
+7. **Protocol decision:** finalize whether the paper uses the 31,550-image high-res subset or the full 32K/1K-high-res corpus; do not mix them.

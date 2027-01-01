@@ -27,7 +27,7 @@ This log records the state changes that matter for interpreting the repository. 
 - Re-ran B0 with `VLM_IMAGE_MAX_PIXELS=16777216`.
 - High-resolution benchmarks improved substantially: HRBench4K +12.75, VStarBench +7.33; other benchmarks moved little.
 - Raw metrics: `results/metrics/b0_16mp/`; comparison: `results/summary/9benchmark_b0_1mp_vs_16mp.*`.
-- The K16 model has not been retrained or evaluated at 16MP. No valid K16 high-resolution claim exists yet.
+- At this point, no K16 model had yet been retrained or evaluated at 16MP; the 16MP K16 runs are recorded below.
 
 ## 2026-12-30 — side FFN expertization proposal parked
 
@@ -48,23 +48,54 @@ This log records the state changes that matter for interpreting the repository. 
 - Patched the cache batch builder to allow a partial final batch (28,542 is not divisible by 8).
 - Smoke-tested one batch containing a 4K image through cache creation and one student training epoch; both fit on one A800.
 - Launched the 4-stage, 8-epoch K16 uniform run at 22:29 local time with `VLM_IMAGE_MAX_PIXELS=16777216`, `batch_size=8`, `cache_micro_batch=1`.
-- Run directory: `results/visual_v3_k16_16mp_hr50_8ep_cached/` on the training machine. Results are pending.
+- Run directory: `results/visual_v3_k16_16mp_hr50_8ep_cached/` on the training machine. The run completed; see the 2026-12-31 entry below.
+
+## 2026-12-31 — 16MP uniform K16 completed
+
+- Training 2026-12-30 22:29:55 → 2026-12-31 03:46:19; auto-eval completed at 06:03:09.
+- 9-benchmark average 47.12; macro retention 74.0%; high-res retention 56.3%.
+- Raw metrics and summaries: `results/metrics/k16_4444_16mp/` and `results/summary/9benchmark_k16_4444_16mp.*`.
+
+## 2026-12-31 — 16MP `(6,6,3,1)` completed
+
+- Training 08:03:33 → 13:35:15; auto-eval completed at 15:51:49.
+- Result: 9-benchmark average 51.81; macro retention 80.7%; high-res retention 75.8%.
+- This is the current best K16 allocation.
+
+## 2026-12-31 — 16MP `(5,4,4,3)` completed
+
+- Training 2026-12-31 16:51:10 → 22:09:58; auto-eval completed 2027-01-01 00:27:40.
+- Result: average 47.48; macro retention 74.3%; high-res retention 60.8%.
+
+## 2027-01-01 — 16MP `(6,6,2,2)` completed
+
+- Training 00:36:27 → 06:03:19; auto-eval completed at 08:21:12.
+- Result: average 49.18; macro retention 76.8%; high-res retention 69.8%.
+- Below `(6,6,3,1)` on 8 of 9 benchmarks.
+
+## 2027-01-01 — 16MP `(1,3,6,6)` completed
+
+- Training 08:29:31 → 13:51:32; auto-eval completed at 16:08:46.
+- Result: average 38.81; macro retention 62.5%; high-res retention 50.0%.
+- The deep-heavy mirror is much worse than uniform K16 on every aggregate.
 
 ## Current canonical decisions
 
 1. The main evaluation set is 9 benchmarks; OCRBench and POPE are excluded.
-2. Canonical B0/K16 comparisons use matched resolution. The current K16 anchor is Base-1MP.
+2. Base-1MP and HR-16MP are separate protocols. The current fixed-K allocation study uses HR-16MP with the 31,550-image high-res variant.
 3. Macro retention means the mean of the nine per-benchmark retention percentages.
 4. The WRP-global `(6,6,3,1)` run is archived as exploratory, not as B3.
 5. B4, as originally worded, duplicates the uniform K16 setting and has not been run.
 6. The K16 30K/4-epoch run is historical and not part of the main comparison.
 7. High-resolution claims require 16MP training/evaluation or an explicitly labelled cross-resolution test.
 8. The FFN expertization side line is parked.
+9. All 16MP allocation runs use first-k initialization and a single seed (20261228).
+10. The original 13-point local sweep was not completed; the current evidence is from five 16MP points.
 
 ## Open issues
 
-- Uniform K16 is below submission quality.
-- There is no K16 high-resolution training result.
+- The best current K16 point `(6,6,3,1)` is still below B0, and all results are single-seed.
+- No budget-matched B3, direct-cut/no-recovery baseline, or 16MP efficiency result has been run.
 - The interface-preservation contribution has not been isolated from student replacement and local feature supervision.
-- The high-resolution training memory/time budget is not yet measured.
+- No second DeepStack backbone has been tested.
 - The synthetic data generator and 112K QA generator are not included in this public snapshot.

@@ -1,0 +1,21 @@
+{
+  "rows": 2500,
+  "score_sum": 687.0,
+  "score": 0.2748,
+  "by_type": {
+    "augmented_test": {
+      "sum": 343.0,
+      "n": 1250,
+      "score": 0.2744
+    },
+    "human_test": {
+      "sum": 344.0,
+      "n": 1250,
+      "score": 0.2752
+    }
+  },
+  "by_source_dataset": {},
+  "mode": "compressed",
+  "max_new_tokens": 32,
+  "elapsed_seconds": 585.54
+}

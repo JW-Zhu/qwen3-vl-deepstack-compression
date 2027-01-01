@@ -1,0 +1,21 @@
+{
+  "rows": 951,
+  "score_sum": 596.0,
+  "accuracy": 0.6267087276550999,
+  "accuracy_percent": 62.6709,
+  "truncated": 621,
+  "aAcc": 62.6709,
+  "qAcc": 30.5495,
+  "fAcc": 25.1445,
+  "Avg": 39.4549,
+  "mode": "compressed",
+  "checkpoint_dir": "results/visual_v3_k16_16mp_hr50_8ep_cached",
+  "ks": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "max_new_tokens": 128,
+  "elapsed_seconds": 2745.15
+}
