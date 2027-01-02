@@ -79,6 +79,19 @@ This log records the state changes that matter for interpreting the repository. 
 - Result: average 38.81; macro retention 62.5%; high-res retention 50.0%.
 - The deep-heavy mirror is much worse than uniform K16 on every aggregate.
 
+## 2027-01-01/02 — 16MP `(6,5,4,1)` completed
+
+- Training 2026-12-31 16:59:00 → 2027-01-01 22:30:29; auto-eval completed at 00:48.
+- Result: average 50.79; macro retention 79.2%; high-res retention 71.5%.
+- Below `(6,6,3,1)` (51.81 / 80.7%), so the local allocation search did not produce a better point.
+
+## 2027-01-02 — trainable-merger `(6,6,3,1)` and uniform control
+
+- Added trainable-merger support to `train_visual_cached.py` and merger-state loading through `compressed_visual_merger.py`; a single-stage smoke test confirmed that `merger_state_dict` is saved.
+- Trainable-merger `(6,6,3,1)`: training 2027-01-02 00:48:30 → 06:28:18; auto-eval completed at 08:43:02.
+- Result: average 51.22; macro retention 79.8%; high-res retention 73.7%. This is slightly below the frozen-merger `(6,6,3,1)` result (51.81 / 80.7% / 75.8%).
+- Uniform trainable-merger control: training 08:43:02 → 14:06:47; evaluation was still running at 14:46.
+
 ## Current canonical decisions
 
 1. The main evaluation set is 9 benchmarks; OCRBench and POPE are excluded.
@@ -89,8 +102,9 @@ This log records the state changes that matter for interpreting the repository. 
 6. The K16 30K/4-epoch run is historical and not part of the main comparison.
 7. High-resolution claims require 16MP training/evaluation or an explicitly labelled cross-resolution test.
 8. The FFN expertization side line is parked.
-9. All 16MP allocation runs use first-k initialization and a single seed (20261228).
-10. The original 13-point local sweep was not completed; the current evidence is from five 16MP points.
+9. The final 16MP training protocol is locked to the 31,550-image high-res subset.
+10. All 16MP allocation runs use first-k initialization, frozen mergers, and a single seed (20261228); trainable merger is a separate ablation.
+11. The original 13-point local sweep was not completed; the current allocation evidence is from six frozen-merger points plus one trainable-merger ablation.
 
 ## Open issues
 
@@ -98,4 +112,5 @@ This log records the state changes that matter for interpreting the repository. 
 - No budget-matched B3, direct-cut/no-recovery baseline, or 16MP efficiency result has been run.
 - The interface-preservation contribution has not been isolated from student replacement and local feature supervision.
 - No second DeepStack backbone has been tested.
+- The uniform trainable-merger control is still being evaluated.
 - The synthetic data generator and 112K QA generator are not included in this public snapshot.

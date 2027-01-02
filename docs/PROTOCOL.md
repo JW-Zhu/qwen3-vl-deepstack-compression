@@ -63,6 +63,8 @@ The uniform K16 baseline uses:
 
 Teacher targets are cached for one stage at a time. After stage `g` is trained, its best checkpoint is used to produce the input for stage `g+1`; the cache for stage `g` can then be removed. This is a staged student-input curriculum, not a single end-to-end forward pass through all students.
 
+The 16MP allocation runs use `cache_micro_batch=1`. In the standard allocation runs the four DeepStack mergers are frozen. The separate trainable-merger variant passes `--train-merger`; each stage's merger is deep-copied to FP32, optimized jointly with the student blocks, and saved in the stage checkpoint as `merger_state_dict` without modifying the teacher merger.
+
 ## 4. Image resolution protocols
 
 The Qwen2VL image processor used by the checkpoint was observed to overwrite the requested `max_pixels` with `1,003,520`. This affected both training and evaluation.
@@ -71,18 +73,22 @@ Two explicit protocols are used from now on:
 
 | Protocol | `VLM_IMAGE_MAX_PIXELS` | Use |
 |---|---:|---|
-| Base-1MP | `1003520` | Current uniform K16 baseline and all 1MP comparisons |
-| HR-16MP | `16777216` | Resolution audit and 16MP fixed-K allocation study |
+| Base-1MP | `1003520` | Historical uniform K16 baseline and 1MP comparisons |
+| HR-16MP | `16777216` | Final resolution audit and 16MP fixed-K allocation study |
 
 The model's preprocessor config advertises a longest edge of 16,777,216 pixels. At 16MP, a 2048×1152 input produces grid `[1,72,128]`; a 3840×2160 input produces grid `[1,136,240]`. At the 1MP cap, both produce `[1,46,82]`.
 
 Historical 1MP results were produced with the effective processor cap. The canonical scripts now set `VLM_IMAGE_MAX_PIXELS=1003520` explicitly for the Base-1MP protocol and `16777216` explicitly for the HR-16MP protocol. Never compare a Base-1MP model with an HR-16MP reference without labelling the mismatch.
 
-### 4.1 High-resolution training variant
+### 4.1 Final high-resolution training protocol
 
-The first HR-16MP K16 training variant keeps the 500 2K images and 50 of the 500 4K images (stratified 15/10/10/10/5 across the dense-text/table/chart/objects/diagram subtypes; seed 20261230). It uses 28,542 training images and the same 3,008 validation images. Thus the variant contains **31,550 images total**, 550 of them high-resolution, not the full 32,000-image base corpus.
+The final HR-16MP protocol is locked to the 31,550-image high-resolution subset: it keeps the 500 2K images and 50 of the 500 4K images (stratified 15/10/10/10/5 across the dense-text/table/chart/objects/diagram subtypes; seed 20261230). It uses 28,542 training images and the same 3,008 validation images. The selected 4K IDs are recorded in `../results/configs/hr50_selection.json`.
 
-The variant was launched on 2026-12-30 and uses the same 8-epoch/stage student recipe with `batch_size=8`, `cache_micro_batch=1`, and `VLM_IMAGE_MAX_PIXELS=16777216`. Five K16 allocations have been trained and evaluated under this protocol: uniform `(4,4,4,4)`, `(6,6,3,1)`, `(5,4,4,3)`, `(6,6,2,2)` and `(1,3,6,6)`. All use `init_mode=first`. Results are in [RESULTS.md](RESULTS.md) and `../results/summary/16mp_allocation_comparison.md`.
+The protocol uses the 8-epoch/stage student recipe with `batch_size=8`, `cache_micro_batch=1`, and `VLM_IMAGE_MAX_PIXELS=16777216`. Six frozen-merger K16 allocations have been evaluated under this protocol: uniform `(4,4,4,4)`, `(6,6,3,1)`, `(6,5,4,1)`, `(5,4,4,3)`, `(6,6,2,2)` and `(1,3,6,6)`. All use `init_mode=first`. Results are in [RESULTS.md](RESULTS.md) and `../results/summary/16mp_allocation_comparison.md`.
+
+### 4.2 Trainable-merger variant
+
+The trainable-merger variant is a separate interface ablation. It uses the same data, budgets and first-k initialization, but unfreezes all four stage mergers and trains them jointly with the student segments. Each stage checkpoint stores both the student `state_dict` and `merger_state_dict`. Evaluation entrypoints `evaluate_*_tm.py` assemble the compressed tower through `code/compressed_visual_merger.py`, which loads the trained merger for each stage. The `(6,6,3,1)` trainable-merger run is complete; the uniform `(4,4,4,4)` trainable-merger control was still being evaluated when this protocol note was written.
 
 ## 5. Evaluation set and metrics
 

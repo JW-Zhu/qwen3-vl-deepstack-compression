@@ -197,8 +197,9 @@ def evaluate(teacher_visual, processor, segments, current, merger, loader, stage
 
 
 def save_checkpoint(path: Path, segment, stage: int, ks: list[int], init_idxs: list[int],
-                    epoch: int, metrics: dict, optimizer, scheduler, best_val: float):
-    torch.save({
+                    epoch: int, metrics: dict, optimizer, scheduler, best_val: float,
+                    merger=None):
+    payload = {
         "state_dict": segment.state_dict(),
         "stage": stage,
         "ks": ks,
@@ -208,7 +209,10 @@ def save_checkpoint(path: Path, segment, stage: int, ks: list[int], init_idxs: l
         "best_val": best_val,
         "optimizer": optimizer.state_dict(),
         "scheduler": scheduler.state_dict(),
-    }, path)
+    }
+    if merger is not None:
+        payload["merger_state_dict"] = merger.state_dict()
+    torch.save(payload, path)
 
 
 def main():

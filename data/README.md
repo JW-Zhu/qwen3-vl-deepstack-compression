@@ -20,9 +20,9 @@ The 32K corpus contains 1,000 images with a maximum dimension of at least 1,500 
 
 The generator code and generated assets are not part of this public snapshot.
 
-### 16MP high-resolution variant
+### Final 16MP high-resolution subset (locked)
 
-The 16MP allocation runs use a derived manifest with 31,550 images: 28,542 train / 3,008 validation, containing the 500 2K images and 50 of the 500 4K images. The 450 dropped 4K IDs and the deterministic selection are recorded in [`results/configs/hr50_selection.json`](../results/configs/hr50_selection.json). All training images can be reached through the original `train_v3/images/` directory.
+The final 16MP protocol is locked to a derived manifest with 31,550 images: 28,542 train / 3,008 validation, containing the 500 2K images and 50 of the 500 4K images. The 450 dropped 4K IDs and the deterministic selection are recorded in [`results/configs/hr50_selection.json`](../results/configs/hr50_selection.json). All training images can be reached through the original `train_v3/images/` directory.
 
 ```text
 data/train_v3_hr50/

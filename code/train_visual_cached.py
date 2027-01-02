@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import math
 import random
@@ -77,8 +78,10 @@ def train_step(current, merger, batch, device, raw_weight, scale_weight, scaler)
 
 
 @torch.no_grad()
-def evaluate(current, merger, loader, device, raw_weight, scale_weight):
+def evaluate(current, merger, loader, device, raw_weight, scale_weight,
+             merger_train: bool = False):
     current.eval()
+    merger.eval()
     sum_w = 0.0
     acc = {k: 0.0 for k in (
         "loss", "raw_cos", "raw_norm", "merged_cos", "merged_norm",
@@ -104,6 +107,10 @@ def evaluate(current, merger, loader, device, raw_weight, scale_weight):
         acc["raw_rel_l2"] += float(raw_rel_l2) * n
         acc["merged_rel_l2"] += float(merged_rel_l2) * n
     current.train()
+    if merger_train:
+        merger.train()
+    else:
+        merger.eval()
     denom = max(sum_w, 1e-9)
     return {k: v / denom for k, v in acc.items()}
 
@@ -123,6 +130,7 @@ def main():
     ap.add_argument("--scale-weight", type=float, default=0.1)
     ap.add_argument("--grad-clip", type=float, default=1.0)
     ap.add_argument("--init-mode", default="first", choices=["first", "last", "spread"])
+    ap.add_argument("--train-merger", action="store_true")
     ap.add_argument("--select-metric", default="merged_rel_l2",
                     choices=["loss", "merged_rel_l2", "raw_rel_l2"])
     ap.add_argument("--device", default="cuda:0")
@@ -152,8 +160,13 @@ def main():
     current.to(device)
     print("init blocks", init_idxs, flush=True)
     merger = merger_for(visual, args.stage)
-    for p in merger.parameters():
-        p.requires_grad_(False)
+    if args.train_merger:
+        merger = copy.deepcopy(merger).to(device=device, dtype=torch.float32)
+        for p in merger.parameters():
+            p.requires_grad_(True)
+    else:
+        for p in merger.parameters():
+            p.requires_grad_(False)
 
     train_loader = DataLoader(
         CachedBatchDataset(train_files), batch_size=1, shuffle=True,
@@ -181,8 +194,11 @@ def main():
             "cache_dir": str(cache_root),
         }, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    trainable_params = list(current.parameters())
+    if args.train_merger:
+        trainable_params += list(merger.parameters())
     optimizer = torch.optim.AdamW(
-        current.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=args.weight_decay
+        trainable_params, lr=args.lr, betas=(0.9, 0.95), weight_decay=args.weight_decay
     )
     total_steps = max(1, args.epochs * len(train_loader))
     warmup_steps = max(1, int(args.warmup_frac * total_steps))
@@ -202,6 +218,10 @@ def main():
     start = time.time()
     for epoch in range(start_epoch, args.epochs + 1):
         current.train()
+        if args.train_merger:
+            merger.train()
+        else:
+            merger.eval()
         optimizer.zero_grad(set_to_none=True)
         step_loss = 0.0
         step_w = 0
@@ -212,7 +232,7 @@ def main():
             )
             if args.grad_clip > 0:
                 scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(current.parameters(), args.grad_clip)
+                torch.nn.utils.clip_grad_norm_(trainable_params, args.grad_clip)
             scaler.step(optimizer)
             scaler.update()
             optimizer.zero_grad(set_to_none=True)
@@ -227,7 +247,8 @@ def main():
                 )
         train_loss = step_loss / max(step_w, 1)
         val_metrics = evaluate(
-            current, merger, val_loader, device, args.raw_weight, args.scale_weight
+            current, merger, val_loader, device, args.raw_weight, args.scale_weight,
+            args.train_merger,
         )
         select_value = float(val_metrics[args.select_metric])
         epoch_time = time.time() - epoch_start
@@ -252,12 +273,14 @@ def main():
         save_checkpoint(
             last_path, current, args.stage, ks, init_idxs, epoch, log_row,
             optimizer, scheduler, best_val,
+            merger=merger if args.train_merger else None,
         )
         if select_value < best_val:
             best_val = select_value
             save_checkpoint(
                 out_dir / f"stage{args.stage}_best.pt", current, args.stage, ks,
                 init_idxs, epoch, log_row, optimizer, scheduler, best_val,
+                merger=merger if args.train_merger else None,
             )
             print("saved best", args.select_metric, best_val, flush=True)
     print("DONE stage", args.stage, "best_val", best_val, flush=True)

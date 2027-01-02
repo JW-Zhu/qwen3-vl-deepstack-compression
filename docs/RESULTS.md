@@ -44,33 +44,33 @@ The same teacher model and prompts were evaluated with two explicit pixel caps. 
 
 ## 3. 16MP fixed-K=16 allocation study
 
-Five K16 allocations were trained with the same 16MP protocol and the same 31,550-image training variant:
+Six frozen-merger K16 allocations were trained with the same 16MP protocol and the same 31,550-image training variant:
 
 - 500 2K + 50 4K high-resolution images; 450 of 500 4K images were not used;
 - 28,542 train / 3,008 validation images;
 - first-k initialization, four stages, 8 epochs/stage;
 - single training seed per allocation.
 
-| Benchmark | B0 16MP | uniform `(4,4,4,4)` | `(6,6,3,1)` | `(5,4,4,3)` | `(6,6,2,2)` | `(1,3,6,6)` |
-|---|---:|---:|---:|---:|---:|---:|
-| ChartQA | 80.56 | 62.24 | 61.80 | 61.84 | 57.36 | 27.48 |
-| AI2D_TEST | 73.64 | 65.25 | 64.93 | 64.12 | 63.24 | 59.46 |
-| MMStar | 53.80 | 40.47 | **44.73** | 40.40 | 42.40 | 36.00 |
-| RealWorldQA | 65.62 | 47.45 | **51.37** | 48.24 | 49.80 | 41.18 |
-| HallusionBench (Avg) | 47.39 | **39.45** | 39.10 | 37.32 | 36.28 | 34.31 |
-| MMBench_DEV_EN_V11 | 83.02 | 50.33 | **56.15** | 49.94 | 54.18 | 40.89 |
-| HRBench4K | 70.38 | 46.50 | **53.62** | 48.88 | 52.12 | 38.62 |
-| VStarBench | 74.35 | 34.55 | **56.02** | 38.74 | 48.69 | 33.51 |
-| MMMU_DEV_VAL | 39.33 | 37.81 | **38.57** | 37.81 | **38.57** | 37.81 |
-| **9-benchmark average** | **65.34** | **47.12** | **51.81** | **47.48** | **49.18** | **38.81** |
+| Benchmark | B0 16MP | uniform `(4,4,4,4)` | `(6,6,3,1)` | `(6,5,4,1)` | `(5,4,4,3)` | `(6,6,2,2)` | `(1,3,6,6)` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ChartQA | 80.56 | 62.24 | 61.80 | 62.48 | 61.84 | 57.36 | 27.48 |
+| AI2D_TEST | 73.64 | 65.25 | 64.93 | 64.96 | 64.12 | 63.24 | 59.46 |
+| MMStar | 53.80 | 40.47 | **44.73** | 43.47 | 40.40 | 42.40 | 36.00 |
+| RealWorldQA | 65.62 | 47.45 | **51.37** | 50.72 | 48.24 | 49.80 | 41.18 |
+| HallusionBench (Avg) | 47.39 | **39.45** | 39.10 | 37.88 | 37.32 | 36.28 | 34.31 |
+| MMBench_DEV_EN_V11 | 83.02 | 50.33 | **56.15** | 55.09 | 49.94 | 54.18 | 40.89 |
+| HRBench4K | 70.38 | 46.50 | **53.62** | 52.62 | 48.88 | 52.12 | 38.62 |
+| VStarBench | 74.35 | 34.55 | **56.02** | 50.79 | 38.74 | 48.69 | 33.51 |
+| MMMU_DEV_VAL | 39.33 | 37.81 | 38.57 | **39.14** | 37.81 | 38.57 | 37.81 |
+| **9-benchmark average** | **65.34** | **47.12** | **51.81** | **50.79** | **47.48** | **49.18** | **38.81** |
 
 Retention is `100 * K16 / B0` per benchmark (where applicable); the macro values below are means of per-benchmark retention.
 
-| Metric | uniform | `(6,6,3,1)` | `(5,4,4,3)` | `(6,6,2,2)` | `(1,3,6,6)` |
-|---|---:|---:|---:|---:|---:|
-| 9-benchmark macro retention | 74.0% | **80.7%** | 74.3% | 76.8% | 62.5% |
-| High-res subset retention | 56.3% | **75.8%** | 60.8% | 69.8% | 50.0% |
-| General subset retention | 79.1% | **82.1%** | 78.2% | 78.8% | 66.0% |
+| Metric | uniform | `(6,6,3,1)` | `(6,5,4,1)` | `(5,4,4,3)` | `(6,6,2,2)` | `(1,3,6,6)` |
+|---|---:|---:|---:|---:|---:|---:|
+| 9-benchmark macro retention | 74.0% | **80.7%** | 79.2% | 74.3% | 76.8% | 62.5% |
+| High-res subset retention | 56.3% | **75.8%** | 71.5% | 60.8% | 69.8% | 50.0% |
+| General subset retention | 79.1% | **82.1%** | 81.4% | 78.2% | 78.8% | 66.0% |
 
 The subset averages in the table are computed from the per-benchmark retention values. The combined artifact is `results/summary/16mp_allocation_comparison.md`.
 
@@ -82,11 +82,23 @@ The subset averages in the table are computed from the per-benchmark retention v
 4. **The opposite extreme is much worse.** `(1,3,6,6)` falls to 38.81 average and 62.5% macro retention, with ChartQA at 27.48.
 5. **The near-uniform transfer is weak.** `(5,4,4,3)` moves the average only from 47.12 to 47.48 and slightly lowers general retention.
 6. **Moving one block from G3 to G4 also hurts.** `(6,6,2,2)` (49.18) is below `(6,6,3,1)` (51.81), so the gain is not explained by simply giving G4 more capacity.
+7. **Moving one block from G2 to G3 also does not recover the gap.** `(6,5,4,1)` reaches 50.79 / 79.2%, below `(6,6,3,1)`. The tested neighborhood still points to `(6,6,3,1)` as the best allocation.
+
+### 3.1 Trainable-merger ablation
+
+The `(6,6,3,1)` model was retrained with all four stage mergers unfrozen and optimized jointly with the student segments. The mergers were initialized from the teacher and saved with each stage checkpoint.
+
+| Model | Merger | 9-benchmark average | Macro retention | High-res retention | General retention |
+|---|---|---:|---:|---:|---:|
+| `(6,6,3,1)` | frozen | **51.81** | **80.7%** | **75.8%** | **82.1%** |
+| `(6,6,3,1)` | trainable | 51.22 | 79.8% | 73.7% | 81.6% |
+
+The trainable-merger variant is slightly worse on every aggregate. There is no current evidence that freezing the original DeepStack mergers is the bottleneck. The uniform trainable-merger control was still being evaluated when this table was written, so a full interaction comparison is pending.
 
 ### Limitations
 
 - Single seed; no confidence intervals or per-question paired tests yet.
-- 450 4K images were removed for training speed; the 16MP variant uses 31,550 images, not the full 32K base corpus.
+- The final 16MP protocol uses 31,550 images; 450 4K images are not part of the training corpus.
 - No 16MP efficiency measurement yet.
 - No budget-matched WRP B3 baseline at 16MP yet.
 - First-k is the fixed block-selection rule; WRP-selected or spread block choices are not tested in this table.
@@ -95,12 +107,12 @@ The subset averages in the table are computed from the per-benchmark retention v
 
 Merged relative L2 error on the 3,008-image validation split:
 
-| Tap | uniform | `(6,6,3,1)` | `(5,4,4,3)` | `(6,6,2,2)` | `(1,3,6,6)` |
-|---|---:|---:|---:|---:|---:|
-| G1 | 0.0871 | 0.0237 | 0.0718 | 0.0239 | 0.2459 |
-| G2 | 0.2251 | 0.0791 | 0.2180 | 0.0793 | 0.3153 |
-| G3 | 0.2286 | 0.1870 | 0.2226 | 0.2185 | 0.2661 |
-| G4 | 0.2438 | 0.2510 | 0.2461 | 0.2272 | 0.2543 |
+| Tap | uniform | `(6,6,3,1)` | `(6,5,4,1)` | `(5,4,4,3)` | `(6,6,2,2)` | `(1,3,6,6)` |
+|---|---:|---:|---:|---:|---:|---:|
+| G1 | 0.0871 | 0.0237 | 0.0236 | 0.0718 | 0.0239 | 0.2459 |
+| G2 | 0.2251 | 0.0791 | 0.1655 | 0.2180 | 0.0793 | 0.3153 |
+| G3 | 0.2286 | 0.1870 | 0.1885 | 0.2226 | 0.2185 | 0.2661 |
+| G4 | 0.2438 | 0.2510 | 0.2592 | 0.2461 | 0.2272 | 0.2543 |
 
 Lower feature error does not monotonically translate into better downstream accuracy: the best configuration does not have the lowest G4 error, and the G4 feature error ordering alone cannot explain the benchmark table.
 
@@ -144,9 +156,10 @@ Not yet supported:
 
 ## 8. Next decisions
 
-1. Lock the final data protocol (31,550 high-res subset versus full 32K with 1,000 high-res images).
-2. Run the near-optimum neighbor `(6,5,4,1)`.
-3. Add budget-matched WRP B3 and a training-free direct-cut baseline.
-4. Add multi-seed replication for uniform, `(6,6,3,1)`, and the next best allocation.
-5. Add 16MP efficiency and interface-ablation controls.
-6. Add a second backbone before claiming generality.
+1. The final data protocol is locked to the 31,550-image high-res subset.
+2. `(6,5,4,1)` was tested and did not beat `(6,6,3,1)`. `(6,6,3,1)` remains the best frozen-merger allocation; stop adding nearby allocations unless a control reveals a new direction.
+3. Wait for the uniform trainable-merger control, then decide whether the frozen-merger protocol is the final method.
+4. Add budget-matched WRP B3 and a training-free direct-cut baseline.
+5. Add multi-seed replication for uniform, `(6,6,3,1)`, and the trainable-merger variant.
+6. Add 16MP efficiency and the final-only/single-tap supervision ablation.
+7. Add a second backbone before claiming generality.
