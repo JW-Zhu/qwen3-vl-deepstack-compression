@@ -23,14 +23,7 @@
   },
   "models": [
     {
-      "id": "uniform",
-      "ks": [
-        4,
-        4,
-        4,
-        4
-      ],
-      "merger": "frozen",
+      "id": "uniform frozen",
       "rows": [
         {
           "benchmark": "ChartQA",
@@ -80,20 +73,65 @@
       ],
       "macro_benchmark": 47.1175,
       "macro_retention_percent": 74.0,
-      "highres_macro": 40.5275,
       "highres_retention_percent": 56.27,
-      "general_macro": 49.0004,
       "general_retention_percent": 79.06
     },
     {
-      "id": "6631",
-      "ks": [
-        6,
-        6,
-        3,
-        1
+      "id": "uniform trainable",
+      "rows": [
+        {
+          "benchmark": "ChartQA",
+          "score": 63.8,
+          "retention_percent": 79.2
+        },
+        {
+          "benchmark": "AI2D_TEST",
+          "score": 65.6412,
+          "retention_percent": 89.14
+        },
+        {
+          "benchmark": "MMStar",
+          "score": 40.4667,
+          "retention_percent": 75.22
+        },
+        {
+          "benchmark": "RealWorldQA",
+          "score": 47.451,
+          "retention_percent": 72.31
+        },
+        {
+          "benchmark": "HallusionBench (Avg)",
+          "score": 39.0456,
+          "retention_percent": 82.4
+        },
+        {
+          "benchmark": "MMBench_DEV_EN_V11",
+          "score": 50.4307,
+          "retention_percent": 60.75
+        },
+        {
+          "benchmark": "HRBench4K",
+          "score": 47.25,
+          "retention_percent": 67.14
+        },
+        {
+          "benchmark": "VStarBench",
+          "score": 36.6492,
+          "retention_percent": 49.3
+        },
+        {
+          "benchmark": "MMMU_DEV_VAL",
+          "score": 36.8571,
+          "retention_percent": 93.7
+        }
       ],
-      "merger": "frozen",
+      "macro_benchmark": 47.5102,
+      "macro_retention_percent": 74.35,
+      "highres_retention_percent": 58.22,
+      "general_retention_percent": 78.96
+    },
+    {
+      "id": "6631 frozen",
       "rows": [
         {
           "benchmark": "ChartQA",
@@ -143,20 +181,11 @@
       ],
       "macro_benchmark": 51.8117,
       "macro_retention_percent": 80.68,
-      "highres_macro": 54.8229,
       "highres_retention_percent": 75.78,
-      "general_macro": 50.9513,
       "general_retention_percent": 82.08
     },
     {
-      "id": "6631_tm",
-      "ks": [
-        6,
-        6,
-        3,
-        1
-      ],
-      "merger": "trainable",
+      "id": "6631 trainable",
       "rows": [
         {
           "benchmark": "ChartQA",
@@ -206,13 +235,9 @@
       ],
       "macro_benchmark": 51.2168,
       "macro_retention_percent": 79.81,
-      "highres_macro": 53.2523,
       "highres_retention_percent": 73.66,
-      "general_macro": 50.6353,
       "general_retention_percent": 81.56
     }
   ],
-  "pending": [
-    "uniform trainable-merger evaluation in progress; value not included"
-  ]
+  "pending": []
 }

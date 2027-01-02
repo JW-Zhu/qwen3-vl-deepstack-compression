@@ -90,10 +90,12 @@ The `(6,6,3,1)` model was retrained with all four stage mergers unfrozen and opt
 
 | Model | Merger | 9-benchmark average | Macro retention | High-res retention | General retention |
 |---|---|---:|---:|---:|---:|
+| uniform `(4,4,4,4)` | frozen | 47.12 | 74.0% | 56.3% | 79.1% |
+| uniform `(4,4,4,4)` | trainable | 47.51 | 74.3% | 58.2% | 79.0% |
 | `(6,6,3,1)` | frozen | **51.81** | **80.7%** | **75.8%** | **82.1%** |
 | `(6,6,3,1)` | trainable | 51.22 | 79.8% | 73.7% | 81.6% |
 
-The trainable-merger variant is slightly worse on every aggregate. There is no current evidence that freezing the original DeepStack mergers is the bottleneck. The uniform trainable-merger control was still being evaluated when this table was written, so a full interaction comparison is pending.
+Uniform gains slightly from merger training (average +0.39, high-res +1.9pp), while `(6,6,3,1)` loses slightly. The best model remains `(6,6,3,1)` with frozen mergers; there is no current evidence that unfreezing mergers is useful for the best allocation.
 
 ### Limitations
 
@@ -158,7 +160,7 @@ Not yet supported:
 
 1. The final data protocol is locked to the 31,550-image high-res subset.
 2. `(6,5,4,1)` was tested and did not beat `(6,6,3,1)`. `(6,6,3,1)` remains the best frozen-merger allocation; stop adding nearby allocations unless a control reveals a new direction.
-3. Wait for the uniform trainable-merger control, then decide whether the frozen-merger protocol is the final method.
+3. The merger ablation is complete; keep frozen mergers for the best allocation and report the trainable-merger interaction as a control.
 4. Add budget-matched WRP B3 and a training-free direct-cut baseline.
 5. Add multi-seed replication for uniform, `(6,6,3,1)`, and the trainable-merger variant.
 6. Add 16MP efficiency and the final-only/single-tap supervision ablation.

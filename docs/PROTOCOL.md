@@ -88,7 +88,7 @@ The protocol uses the 8-epoch/stage student recipe with `batch_size=8`, `cache_m
 
 ### 4.2 Trainable-merger variant
 
-The trainable-merger variant is a separate interface ablation. It uses the same data, budgets and first-k initialization, but unfreezes all four stage mergers and trains them jointly with the student segments. Each stage checkpoint stores both the student `state_dict` and `merger_state_dict`. Evaluation entrypoints `evaluate_*_tm.py` assemble the compressed tower through `code/compressed_visual_merger.py`, which loads the trained merger for each stage. The `(6,6,3,1)` trainable-merger run is complete; the uniform `(4,4,4,4)` trainable-merger control was still being evaluated when this protocol note was written.
+The trainable-merger variant is a separate interface ablation. It uses the same data, budgets and first-k initialization, but unfreezes all four stage mergers and trains them jointly with the student segments. Each stage checkpoint stores both the student `state_dict` and `merger_state_dict`. Evaluation entrypoints `evaluate_*_tm.py` assemble the compressed tower through `code/compressed_visual_merger.py`, which loads the trained merger for each stage. Both the `(6,6,3,1)` and uniform `(4,4,4,4)` trainable-merger runs are complete.
 
 ## 5. Evaluation set and metrics
 

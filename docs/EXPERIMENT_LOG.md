@@ -90,7 +90,8 @@ This log records the state changes that matter for interpreting the repository. 
 - Added trainable-merger support to `train_visual_cached.py` and merger-state loading through `compressed_visual_merger.py`; a single-stage smoke test confirmed that `merger_state_dict` is saved.
 - Trainable-merger `(6,6,3,1)`: training 2027-01-02 00:48:30 → 06:28:18; auto-eval completed at 08:43:02.
 - Result: average 51.22; macro retention 79.8%; high-res retention 73.7%. This is slightly below the frozen-merger `(6,6,3,1)` result (51.81 / 80.7% / 75.8%).
-- Uniform trainable-merger control: training 08:43:02 → 14:06:47; evaluation was still running at 14:46.
+- Uniform trainable-merger control: training 08:43:02 → 14:06:47; auto-eval completed at 16:21:34.
+- Uniform trainable-merger final result: average 47.51; macro retention 74.3%; high-res retention 58.2%. This is slightly above frozen uniform (47.12 / 74.0% / 56.3%), but `(6,6,3,1)` with frozen mergers remains the best overall model.
 
 ## Current canonical decisions
 
@@ -112,5 +113,4 @@ This log records the state changes that matter for interpreting the repository. 
 - No budget-matched B3, direct-cut/no-recovery baseline, or 16MP efficiency result has been run.
 - The interface-preservation contribution has not been isolated from student replacement and local feature supervision.
 - No second DeepStack backbone has been tested.
-- The uniform trainable-merger control is still being evaluated.
 - The synthetic data generator and 112K QA generator are not included in this public snapshot.

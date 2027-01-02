@@ -2,7 +2,7 @@
 
 **Status: allocation search converged on 2027-01-02; protocol and controls remain.** It asks which DeepStack exit is sensitive to losing visual depth and whether a non-uniform K16 budget improves the high-resolution / general-understanding Pareto frontier.
 
-> **Update 2027-01-02:** six frozen-merger 16MP K16 allocations are complete: uniform `(4,4,4,4)`, `(6,6,3,1)`, `(6,5,4,1)`, `(5,4,4,3)`, `(6,6,2,2)` and `(1,3,6,6)`. The data protocol is locked to 31,550 images, first-k initialization, one seed. `(6,6,3,1)` remains the best point (51.81 9-benchmark average, 80.7% macro retention, 75.8% high-res subset retention). The near neighbors `(6,5,4,1)` and `(6,6,2,2)` are both below it. The 13-point local sweep below was not completed; the large nonlinear gain toward `(6,6,3,1)` redirected the search. A separate trainable-merger ablation for `(6,6,3,1)` gives 51.22 / 79.8% and does not improve on the frozen-merger model.
+> **Update 2027-01-02:** six frozen-merger 16MP K16 allocations are complete: uniform `(4,4,4,4)`, `(6,6,3,1)`, `(6,5,4,1)`, `(5,4,4,3)`, `(6,6,2,2)` and `(1,3,6,6)`. The data protocol is locked to 31,550 images, first-k initialization, one seed. `(6,6,3,1)` remains the best point (51.81 9-benchmark average, 80.7% macro retention, 75.8% high-res subset retention). The near neighbors `(6,5,4,1)` and `(6,6,2,2)` are both below it. The 13-point local sweep below was not completed; the large nonlinear gain toward `(6,6,3,1)` redirected the search. The trainable-merger ablation is complete: uniform improves slightly (47.12→47.51 average), while `(6,6,3,1)` declines slightly (51.81→51.22); the best model still uses frozen mergers.
 
 ## 1. Research question and hypotheses
 
@@ -166,7 +166,7 @@ In either case, the report should state what is *not* supported. The current rep
 The current best point is `(6,6,3,1)`. The data protocol is locked to the 31,550-image high-res subset, and the near allocations tested so far do not beat it. The next priorities are:
 
 1. **Stop allocation search** unless a control reveals a new direction: `(6,5,4,1)` and `(6,6,2,2)` did not beat `(6,6,3,1)`.
-2. **Finish the merger control:** the uniform trainable-merger run is in progress; compare it with uniform and with the `(6,6,3,1)` trainable/frozen pair.
+2. **Merger control is complete:** trainable mergers do not improve the best `(6,6,3,1)` result; keep frozen mergers for the main method and report the interaction with uniform.
 3. **Replication:** run at least a second and preferably a third seed for uniform, `(6,6,3,1)` and the trainable-merger variant.
 4. **Training-free baselines:** budget-matched WRP B3 `(4,4,4,4)` at 16MP and a direct first-k/no-recovery baseline.
 5. **Interface ablation:** four-tap supervision versus single/final-only supervision; the frozen-versus-trainable merger ablation is in place.

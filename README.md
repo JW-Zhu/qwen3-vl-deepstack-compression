@@ -4,7 +4,7 @@ Research code and experiment notes for **visual-tower depth compression that pre
 
 The training corpus is programmatically generated: no external instruction-tuning or task-training images are used.
 
-> **Status: research preview, 2027-01-02.** The 16MP fixed-K=16 study now has six allocation points plus a trainable-merger ablation. The mainline is in progress; results are single-seed and the paper-level controls are still being added.
+> **Status: research preview, 2027-01-02.** The 16MP fixed-K=16 study now has six allocation points plus a completed trainable-merger ablation. The mainline is in progress; results are single-seed and the paper-level controls are still being added.
 
 ## Current findings
 
@@ -12,7 +12,7 @@ The training corpus is programmatically generated: no external instruction-tunin
 - **Model:** Qwen3-VL-2B-Instruct. Vision tower depth 24, hidden size 1024, four DeepStack stages of 6 blocks; LLM hidden size 2048 and FFN intermediate size 6144.
 - **Base-resolution result:** uniform K16 `(4,4,4,4)` has **75.1% macro retention** at 1MP and is not a competitive compressed model yet.
 - **16MP allocation study:** six K16 allocations were trained and evaluated under the same 16MP, 31,550-image protocol. `(6,6,3,1)` is the best frozen-merger point: **51.81** 9-benchmark average, **80.7%** macro retention. The uniform `(4,4,4,4)` average is 47.12 / 74.0%; `(6,5,4,1)` is 50.79 / 79.2%; `(6,6,2,2)` is 49.18 / 76.8%; `(5,4,4,3)` is 47.48 / 74.3%; and the deep-heavy mirror `(1,3,6,6)` is 38.81 / 62.5%.
-- **Merger ablation:** joint merger training for `(6,6,3,1)` gives 51.22 average / 79.8% macro retention, slightly below the frozen-merger model (51.81 / 80.7%). The uniform trainable-merger control is still being evaluated.
+- **Merger ablation:** joint merger training gives 51.22 average / 79.8% macro retention for `(6,6,3,1)` (slightly below the frozen-merger 51.81 / 80.7%) and 47.51 / 74.3% for uniform (slightly above the frozen-uniform 47.12 / 74.0%). The best model remains `(6,6,3,1)` with frozen mergers.
 - **High-resolution detail:** `(6,6,3,1)` keeps **75.8%** of the 16MP B0 high-resolution subset, versus 56.3% for uniform K16 and 50.0% for `(1,3,6,6)`.
 - **Resolution audit:** the same B0 teacher at 16MP gains **+12.75** on HRBench4K and **+7.33** on VStarBench over the 1MP protocol. The cause was a hidden image-processor cap at 1,003,520 pixels.
 - **Efficiency:** measured under the capped protocol, ViT time is reduced by ~22–28% (B0/K16 speedup 1.29–1.39×) and end-to-end TTFT is 4–9% lower; decode throughput is unchanged. The nominal 2K/4K efficiency rows are not true 2K/4K rows because of the same cap.
@@ -23,6 +23,7 @@ The training corpus is programmatically generated: no external instruction-tunin
 | Allocation | Merger | 9-benchmark average | Macro retention | High-res retention | General retention |
 |---|---|---:|---:|---:|---:|
 | uniform `(4,4,4,4)` | frozen | 47.12 | 74.0% | 56.3% | 79.1% |
+| uniform `(4,4,4,4)` | trainable | 47.51 | 74.3% | 58.2% | 79.0% |
 | `(6,6,3,1)` | frozen | **51.81** | **80.7%** | **75.8%** | **82.1%** |
 | `(6,6,3,1)` | trainable | 51.22 | 79.8% | 73.7% | 81.6% |
 | `(6,5,4,1)` | frozen | 50.79 | 79.2% | 71.5% | 81.4% |
